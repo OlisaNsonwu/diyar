@@ -24,7 +24,8 @@ links(
   repeats_allowed = FALSE,
   permutations_allowed = FALSE,
   ignore_same_source = FALSE,
-  stepwise_method = "expand_with_priority"
+  stepwise_method = "expand_with_priority",
+  missing_proxies = NA
 )
 
 links_af_dt(
@@ -89,6 +90,8 @@ The \code{FALSE} option is retained for backward compatibility and is equivalent
 \item{ignore_same_source}{\code{[logical]} If \code{TRUE}, only record-pairs from a different \code{data_source} are created and compared.}
 
 \item{stepwise_method}{\code{[character]} Determines how matches identified at earlier linkage stages are handled in subsequent stages. Options are \code{"expand_with_priority"} (default), \code{"expand_without_priority"}, \code{"exclude_previous_matches"}, and \code{"shrink_to_last_match"}. See \code{Details}.}
+
+\item{missing_proxies}{\code{[atomic]} Values to be treated as missing data.}
 }
 \value{
 \code{\link[=pid-class]{pid}}; \code{list}
@@ -110,7 +113,7 @@ The priority of matches is influenced by the order of the linkage stages.
 Therefore, the order of attributes in `criteria` should reflect their intended
 relevance to the linkage process (e.g. low-to-high or high-to-low).
 
-Records with missing data (\code{NA}) for each \code{criteria} are
+Records with missing data (\code{missing_proxies}) for each \code{criteria} are
 skipped at the respective stage, while records with
 missing data \code{strata} are skipped from every stage.
 

@@ -17,7 +17,6 @@
 \alias{bys_cumprod}
 \alias{bys_lag}
 \alias{bys_lead}
-\alias{bys}
 \alias{bys_shift}
 \alias{bys_func}
 \title{Grouped summary, ranking, selection, cumulative and value selection operations.}
@@ -59,8 +58,6 @@ bys_cumprod(val, by = NULL)
 bys_lag(..., val, by = NULL, n = 1, from_last = FALSE)
 
 bys_lead(..., val, by = NULL, n = 1, from_last = FALSE)
-
-bys(..., val, by = NULL, from_last = FALSE, na.last = TRUE)
 
 bys_shift(..., val, by = NULL, n = 1, from_last = FALSE)
 

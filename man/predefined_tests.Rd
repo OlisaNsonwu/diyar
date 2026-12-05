@@ -7,6 +7,9 @@
 \alias{prob_link}
 \alias{true}
 \alias{false}
+\alias{cmp_absolute_score}
+\alias{cmp_relative_to_pair}
+\alias{cmp_relative_to_dataset}
 \title{Predefined logical tests in \bold{\code{diyar}}}
 \usage{
 exact_match(x, y)
@@ -20,12 +23,19 @@ prob_link(
   attr_threshold,
   score_threshold,
   probabilistic,
-  return_weights = FALSE
+  return_weights = FALSE,
+  missing_proxies = NA
 )
 
 true(x, y)
 
 false(x, y)
+
+cmp_absolute_score(x, y)
+
+cmp_relative_to_pair(x, y)
+
+cmp_relative_to_dataset(x, y)
 }
 \arguments{
 \item{x}{Attribute(s) to be compared against.}
@@ -43,6 +53,8 @@ false(x, y)
 \item{probabilistic}{If \code{TRUE}, matches determined through a score derived base on Fellegi-Sunter model for probabilistic linkage. See \code{\link{links_wf_probabilistic}}.}
 
 \item{return_weights}{If \code{TRUE}, returns the match-weights and score-thresholds for record pairs.}
+
+\item{missing_proxies}{\code{[atomic]} Values to be treated as missing data.}
 }
 \description{
 A collection of predefined logical tests used with \bold{\code{\link{sub_criteria}}} objects
@@ -76,7 +88,7 @@ Note that each probability is calculated as a combined probability for the recor
 For example, if the values of the record-pair have \code{u}-probabilities of \code{0.1} and \code{0.2} respectively,
 then the \code{u}-probability for the pair will be \code{0.02}.
 
-Missing data (\code{NA}) are considered non-matches and assigned a \code{u}-probability of \code{0}.
+Missing data (\code{missing_proxies}) are considered non-matches and assigned a \code{u}-probability of \code{0}.
 }
 \examples{
 `exact_match`

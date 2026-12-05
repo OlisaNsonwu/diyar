@@ -53,22 +53,27 @@ reframe <- function(x, ...) UseMethod("reframe")
 #'
 #' @rdname reframe
 #' @export
-reframe.sub_criteria <- function(x, func = identity, ...){
+reframe.sub_criteria <- function(x, func = identity, part = 'attribute', ...){
+  part_num <- match(part, c('attribute', 'match_func', 'equal_func'))
   for(i in seq_len(length(x))){
     if(inherits(x[[i]][[1]], 'sub_criteria')){
-      x[[i]][[1]] <- reframe.sub_criteria(x[[i]][[1]], func = func)
+      x[[i]][[1]] <- reframe.sub_criteria(x[[i]][[1]], func = func, part = part)
     }else{
-      x[[i]][[1]] <- func(x[[i]][[1]])
+      if(part_num == 1){
+        x[[i]][[part_num]] <- func(x[[i]][[part_num]])
+      }else{
+        x[[i]][[part_num]] <- func
+      }
     }
   }
 
   y <- try(validate_sub_criteria(x), silent = TRUE)
   if(inherits(y, 'try-error')){
     stop(call. = FALSE,
-      paste0(
-        'The modified `sub_criteria` is no longer valid\n',
-        'x - The reframed `sub_criteria` object failed validation with the following error:\n',
-        'x - \"', gsub('\\n$','', format(y)), '\"\n'))
+         paste0(
+           'The modified `sub_criteria` is no longer valid\n',
+           'x - The reframed `sub_criteria` object failed validation with the following error:\n',
+           'x - \"', gsub('\\n$','', format(y)), '\"\n'))
   }
   return(x)
 }
@@ -114,12 +119,12 @@ reframe.list <- function(x, func = identity, ...){
 unpack_sub_criteria <- function(x, part = 'attribute'){
   if(length(part) != 1){
     stop(call. = FALSE,
-      paste0(
-        'Invalid option for `part`.\n',
-        'i - Only one part of a `sub_criteria` object can be selected.\n',
-        "i - Select only one of 'attribute', 'match_func' or 'equal_func'.\n",
-        "x - You've supplied ", listr(paste0("'", part, "'"))
-        ))
+         paste0(
+           'Invalid option for `part`.\n',
+           'i - Only one part of a `sub_criteria` object can be selected.\n',
+           "i - Select only one of 'attribute', 'match_func' or 'equal_func'.\n",
+           "x - You've supplied ", listr(paste0("'", part, "'"))
+         ))
   }
   part_num <- match(part, c('attribute', 'match_func', 'equal_func'))
 

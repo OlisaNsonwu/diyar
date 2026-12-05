@@ -828,26 +828,26 @@ prep_prob_link_args <- function(attribute,
               u_probability = u_probability))
 }
 
-prep_cmps_thresh <- function(attr_nm,
-                             cmp_func,
-                             attr_threshold,
-                             score_threshold){
+prep_cmps_thresh <- function(
+    attr_nm, cmp_func, attr_threshold, score_threshold){
   # Threshold for agreement in each attribute
-  if(is.number_line(attr_threshold)){
-    attr_threshold[attr_threshold@.Data < 0] <- reverse_number_line(attr_threshold[attr_threshold@.Data < 0], "decreasing")
-  }else{
-    attr_threshold <- suppressWarnings(number_line(attr_threshold, Inf))
-  }
+  # if(is.number_line(attr_threshold)){
+  #   attr_threshold[attr_threshold@.Data < 0] <-
+  #     reverse_number_line(attr_threshold[attr_threshold@.Data < 0], "decreasing")
+  # }else{
+  #   attr_threshold <- suppressWarnings(number_line(attr_threshold, Inf))
+  # }
 
   if(length(attr_threshold) == 1 & length(attr_nm) > 1){
-    attr_threshold <- rep(attr_threshold, length(attr_nm))
+    attr_threshold <- rep(list(attr_threshold), length(attr_nm))
   }
 
-  if(is.number_line(score_threshold)){
-    score_threshold[score_threshold@.Data < 0] <- reverse_number_line(score_threshold[score_threshold@.Data < 0], "decreasing")
-  }else{
-    score_threshold <- suppressWarnings(number_line(score_threshold, Inf))
-  }
+  # if(is.number_line(score_threshold)){
+  #   score_threshold[score_threshold@.Data < 0] <-
+  #     reverse_number_line(score_threshold[score_threshold@.Data < 0], "decreasing")
+  # }else{
+  #   score_threshold <- suppressWarnings(number_line(score_threshold, Inf))
+  # }
 
   # String comparator for each attribute
   if(!inherits(cmp_func, c("list"))){
@@ -860,12 +860,12 @@ prep_cmps_thresh <- function(attr_nm,
   names(attr_threshold) <-
     names(cmp_func) <- attr_nm
 
-  return(list(cmp_func = cmp_func,
-              attr_threshold = attr_threshold,
-              score_threshold = score_threshold))
+  return(
+    list(cmp_func = cmp_func, attr_threshold = attr_threshold,
+         score_threshold = score_threshold))
 }
 
-fmt_sub_criteria <- function(x, depth_n = 0, show_levels = FALSE){
+.fmt_sub_criteria <- function(x, depth_n = 0, show_levels = FALSE){
   left_indent <- paste0(rep(" ", 2 * depth_n), collapse = "")
   operator_txt <- toupper(attr(x, "operator"))
   operator_txt <- paste0(" ", operator_txt," ")
@@ -884,21 +884,20 @@ fmt_sub_criteria <- function(x, depth_n = 0, show_levels = FALSE){
   #     }
   #   }
   # }
-
   logic_txt <- lapply(x, function(vv){
-    mf_nm <- names(vv[2])
+    mf_nm <- attr(vv[[2]], 'label')
     if(length(mf_nm) == 0){
       mf_nm <- "match_func"
     }else if(mf_nm == ""){
       mf_nm <- "match_func"
     }
-    at_nm <- names(vv[1])
+    at_nm <- attr(vv[[1]], 'label')
     if(length(at_nm) == 0){
       at_nm <- ""
     }
     vv <- vv[[1]]
     if(inherits(vv, c("sub_criteria"))){
-      paste0("\n", fmt_sub_criteria(vv, depth_n + 1, show_levels))
+      paste0("\n", .fmt_sub_criteria(vv, depth_n + 1, show_levels))
     }else{
       if(at_nm != ""){
 
@@ -1078,6 +1077,51 @@ make_refs_V2 <- function(x_val, y_val, id_length = max(x_val, y_val), useAsPos =
   colnames(link_id) <- c("x", paste0("y", 1:(ncol(link_id)-1)))
   return(link_id)
 }
+
+.make_refs <- function(
+    x_val, y_val, id_length = max(x_val, y_val),
+    useAsPos = TRUE, na = NA_real_){
+  if(length(x_val) == 0 & length(y_val) == 0){
+    return(cbind(NA, NA))
+  }
+  repo <- .group_links(x = x_val, y = y_val)
+  if(!is.na(na)){
+    for(vr in names(repo)){
+      repo[[vr]][is.na(repo[[vr]])] <- na
+    }
+  }
+  if(!useAsPos) return(repo)
+
+  sn <- seq_len(id_length)
+  tgt_sn <- sn[!sn %in% repo$x]
+  tgt_i <- length(repo$x) + seq_len(length(tgt_sn))
+  fill <- rep(na, length(tgt_sn))
+
+  for(vr in names(repo)){
+    if(vr %in% c('x', 'y1')){
+      repo[[vr]][tgt_i] <- tgt_sn
+    }else{
+      repo[[vr]][tgt_i] <- fill
+    }
+  }
+
+  s_ord <- order(repo$x)
+  for(vr in names(repo)){
+    repo[[vr]] <- repo[[vr]][s_ord]
+  }
+  return(repo)
+}
+
+.group_links <- function(x, y){
+  rp <- data.frame(x, y)
+  rp$ord <- bys_rank(rp$y, by = rp$x)
+  rp <- stats::reshape(
+    rp, direction = "wide", idvar = "x", timevar = "ord", v.names = "y", sep ='')
+  rp <- as.list(rp)
+  attr(rp, 'reshapeWide') <- NULL
+  return(rp)
+}
+
 
 dv <- function(lst){
   min_ord <- order(lst$x.f, lst$y3)
@@ -1681,4 +1725,61 @@ random_colors <- function(n, alpha, theme = 'any'){
   }
 
   return(matches[[1]])
+}
+
+.calc_ideal_scores <- function(
+    n_agree, n_disagree, curr_mprob = 1- curr_uprob, curr_uprob = 1e-10){
+  pwt_a <- log2(curr_mprob^2/curr_uprob^2)
+  pwt_b <- log2((1 - (curr_mprob ^ 2))/(1 - (curr_uprob ^ 2)))
+  (n_agree * pwt_a) + (n_disagree * pwt_b)
+}
+
+ideal_prob_score_range <- function(attribute, n_attribute, n_agreements, relative_threshold){
+  if(!missing(n_agreements)){
+    wgt <- list(.calc_ideal_scores(n_agree = n_agreements, n_disagree = n_attribute-i))
+  }else if(!missing(relative_threshold)){
+    s1 <- .calc_ideal_scores(n_agree = 0, n_disagree = n_attribute)
+    s2 <- .calc_ideal_scores(n_agree = n_attribute, n_disagree = 0)
+    wgt <- list(((s2-s1)*relative_threshold) + s1)
+  }else{
+    wgt <- list()
+    for (i in 0:n_attribute) {
+      nm <- ifelse(
+        i == 0, 'minimum_score',
+        ifelse(i == n_attribute, 'maximum_score',paste0(i,'_agreement')))
+      wgt[[nm]] <-
+        .calc_ideal_scores(n_agree = i, n_disagree = n_attribute-i)
+    }
+    wgt$mid_score <- mean(c(wgt$minimum_score, wgt$maximum_score))
+  }
+  return(wgt)
+}
+
+.bys <- function(..., val, by = NULL, from_last = FALSE, na.last = TRUE){
+  if(!is.logical(from_last)) stop("`from_last` must be `TRUE` or `FALSE`!")
+  nmax <- length(list(...))
+  if(nmax > 0){
+    dfr <- data.table::data.table(...)
+    names(dfr) <- paste0('X', seq_len(length(dfr)))
+    vrs <- names(dfr)
+    dfr[, sn := seq_len(.N)]
+    if(!is.null(by)){
+      dfr[, by := by]
+    }
+    dfr[, val := val]
+
+    vrs <- c('by', vrs, 'sn')
+    vrs <- vrs[vrs %in% names(dfr)]
+    ords <- rep(1, length(vrs))
+    ords <- ifelse(from_last & !vrs %in% c('sn', 'by') , -ords, ords)
+    data.table::setorderv(dfr, vrs, ords, na.last = na.last)
+  }else{
+    if(!is.null(by)){
+      dfr <- data.table::data.table(by = by, val = val)
+      vrs <- 'by'
+    }else{
+      stop('X - At least one of `...` or `by` must be provided.', call. = FALSE)
+    }
+  }
+  return(dfr)
 }

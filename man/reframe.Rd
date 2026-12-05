@@ -10,7 +10,7 @@
 \usage{
 reframe(x, ...)
 
-\method{reframe}{sub_criteria}(x, func = identity, ...)
+\method{reframe}{sub_criteria}(x, func = identity, part = "attribute", ...)
 
 \method{reframe}{d_attribute}(x, func = identity, ...)
 

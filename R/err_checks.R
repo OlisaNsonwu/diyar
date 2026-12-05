@@ -1783,11 +1783,11 @@ err_links_wf_probablistic_0 <- function(attribute,
                                         id_1, id_2){
   # Check for non-atomic vectors
   args <- list(blocking_attribute = blocking_attribute,
-               attr_threshold = attr_threshold,
+               # attr_threshold = attr_threshold,
                probabilistic = probabilistic,
                # m_probability = m_probability,
                # u_probability = u_probability,
-               score_threshold = score_threshold,
+               # score_threshold = score_threshold,
                id_1 = id_1, id_2 = id_2)
 
   err <- mapply(err_atomic_vectors_2,
@@ -1810,11 +1810,11 @@ err_links_wf_probablistic_0 <- function(attribute,
 
   args_classes <- list(
     # attribute = c("list", "data.frame", "matrix", "d_attribute"),
-    attr_threshold = c("list", "numeric", "integer", "number_line"),
+    attr_threshold = c("list", "numeric", "integer", "number_line", "sub_criteria"),
     probabilistic = "logical",
     m_probability = c("list", "numeric", "integer"),
     u_probability = c("list", "numeric", "integer", "NULL"),
-    score_threshold = c("list", "numeric", "integer", "number_line"),
+    score_threshold = c("list", "numeric", "integer", "number_line", "sub_criteria"),
     cmp_func = c("list", "function"),
     id_1 = c("NULL", "numeric", "integer"),
     id_2 = c("NULL", "numeric", "integer"))
@@ -2033,4 +2033,41 @@ err_option_level <- function(x,  valid_opts = c("", "r", "e", "w"), arg_nm = "ca
   }else{
     FALSE
   }
+}
+
+err_threshold_criteria <- function(x){
+  for(i in seq_len(length(x))){
+    i.tnm <- names(x[i])
+    if(grepl('^threshold_criteria', i.tnm)) next
+
+    if(inherits(x[[i]], 'number_line')){
+      class.lgk <- is.numeric(left_point(x[[i]])) &
+        is.numeric(right_point(x[[i]]))
+    }else{
+      class.lgk <- is.numeric(x[[i]])
+    }
+
+    if(!class.lgk){
+      return(
+        paste0('Invalid object type for `', i.tnm, "`.\n",
+               "i - Valid object type is `numeric`.\n",
+               "i - You've supplied ", listr(paste0("`", class(x[[i]]), "`"), conj = ' or '), " object."))
+    }
+
+    i.len <- length(x[[i]])
+    if(i.len > 1){
+      return(
+        paste0('Invalid length for `', i.tnm, "`.\n",
+               "i - Expecting NULL or length of 1.\n",
+               "i - Length is ", i.len, "."))
+    }
+
+    if(grepl('^relative', i.tnm) & (x[[i]] < 0 | x[[i]] > 1)){
+      return(
+        paste0('Invalid option for \"', i.tnm, "\".\n",
+               "i - \"", i.tnm, "\" must have values between 0 and 1.\n",
+               "i - You've supplied \"", format(x[[i]]), "\"."))
+    }
+  }
+  return(FALSE)
 }

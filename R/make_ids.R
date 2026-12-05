@@ -63,11 +63,15 @@ make_ids <- function(x_pos, y_pos, id_length = max(x_pos, y_pos)){
   )
 
   sn <- seq_len(id_length)
-  ids <- list(sn = sn,
-              linked = NULL,
-              group_id = pos$group_id[match(sn, pos$x)])
+  ids <- list(
+    sn = sn, linked = NULL, group_id = pos$group_id[match(sn, pos$x)])
 
   ids$group_id[is.na(ids$group_id)] <- ids$sn[is.na(ids$group_id)]
-  ids$linked <- duplicated(ids$group_id, fromLast = TRUE) | duplicated(ids$group_id, fromLast = FALSE)
+  ids$linked <- duplicated(ids$group_id, fromLast = TRUE) |
+    duplicated(ids$group_id, fromLast = FALSE)
+  ids$link_id <- .make_refs(
+    x_val = x_pos, y_val = y_pos, id_length = id_length, useAsPos = TRUE)
+  ids$link_id$x <- NULL
+  names(ids$link_id) <- gsub('^y', 'link_id', names(ids$link_id))
   return(ids)
 }

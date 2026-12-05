@@ -4,6 +4,7 @@
 \alias{make_s4_ids}
 \alias{make_episodes}
 \alias{make_pids}
+\alias{make_pids_from_weights}
 \title{Create \code{epid} and \code{pid} objects from index of matching records}
 \usage{
 make_episodes(
@@ -32,6 +33,8 @@ make_pids(
   data_links,
   iteration
 )
+
+make_pids_from_weights(wgt, dataset_n)
 }
 \arguments{
 \item{x_pos}{\code{[integer]}. Index of first half of a record pair.}
@@ -63,6 +66,9 @@ make_pids(
 \item{link_id}{\code{[integer]}. Unique reference ID for each match.}
 
 \item{pid_cri}{\code{[integer]} Match stage of the step-wise linkage.}
+
+\item{wgt}{\code{[data.frame]}. Pid weights created by
+\code{\link{links_wf_probabilistic}} and \code{\link{links_af_probabilistic}}.}
 }
 \description{
 Create \code{epid} and \code{pid} objects from index of matching records

@@ -12,34 +12,41 @@ links_af_probabilistic(
   attribute,
   blocking_attribute = NULL,
   cmp_func = exact_match,
-  attr_threshold = 1,
+  attr_threshold = threshold_criteria(absolute_score = 1),
   probabilistic = TRUE,
   m_probability = 0.95,
   u_probability = NULL,
-  score_threshold = 1,
+  score_threshold = threshold_criteria(absolute_score = 1),
   repeats_allowed = FALSE,
   permutations_allowed = FALSE,
   data_source = NULL,
   ignore_same_source = TRUE,
-  display = "none"
+  display = "none",
+  missing_proxies = NA
 )
 
 links_wf_probabilistic(
   attribute,
   blocking_attribute = NULL,
   cmp_func = exact_match,
-  attr_threshold = 1,
+  attr_threshold = threshold_criteria(absolute_score = 1),
   probabilistic = TRUE,
   m_probability = 0.95,
   u_probability = NULL,
-  score_threshold = 1,
+  score_threshold = threshold_criteria(absolute_score = 1),
   id_1 = NULL,
   id_2 = NULL,
   return_weights = FALSE,
+  missing_proxies = NA,
   ...
 )
 
-prob_score_range(attribute, m_probability = 0.95, u_probability = NULL)
+prob_score_range(
+  attribute,
+  m_probability = 0.95,
+  u_probability = NULL,
+  relative_threshold = NULL
+)
 }
 \arguments{
 \item{attribute}{\code{[atomic|list|data.frame|matrix|d_attribute]}. Attributes to compare.}
@@ -48,15 +55,15 @@ prob_score_range(attribute, m_probability = 0.95, u_probability = NULL)
 
 \item{cmp_func}{\code{[list|function]}. String comparators for each \code{attribute}. See \code{Details}.}
 
-\item{attr_threshold}{\code{[list|numeric|\link{number_line}]}. Weight-thresholds for each \code{cmp_func}. See \code{Details}.}
+\item{attr_threshold}{\code{[list|numeric|\link{number_line}|\link[=threshold_criteria]{sub_criteria}]}. Weight-thresholds for each \code{cmp_func}. See \code{Details}.}
 
-\item{probabilistic}{\code{[logical]}. If \code{TRUE}, scores are assigned base on Fellegi-Sunter model for probabilistic record linkage. See \code{Details}.}
+\item{probabilistic}{\code{[logical]}. If \code{TRUE}, scores are assigned base on the Fellegi-Sunter model for probabilistic record linkage. See \code{Details}.}
 
 \item{m_probability}{\code{[list|numeric]}. The probability that a matching records are the same entity.}
 
 \item{u_probability}{\code{[list|numeric]}. The probability that a matching records are not the same entity.}
 
-\item{score_threshold}{\code{[numeric|\link{number_line}]}. Score-threshold for linked records. See \code{Details}.}
+\item{score_threshold}{\code{[numeric|\link{number_line}|\link[=threshold_criteria]{sub_criteria}]}. Score-threshold for linked records. See \code{Details}.}
 
 \item{repeats_allowed}{\code{[logical]} Passed to \bold{\code{repeats_allowed}} in \bold{\code{\link{links}}}.}
 
@@ -67,6 +74,8 @@ prob_score_range(attribute, m_probability = 0.95, u_probability = NULL)
 \item{ignore_same_source}{\code{[logical]} Passed to \bold{\code{ignore_same_source}} in \bold{\code{\link{links}}}.}
 
 \item{display}{\code{[character]}. Passed to \bold{\code{display}} in \bold{\code{\link{links}}}.}
+
+\item{missing_proxies}{\code{[atomic]} Values to be treated as missing data.}
 
 \item{id_1}{\code{[list|numeric]}. Record id or index of one half of a record-pair.}
 
@@ -80,109 +89,115 @@ prob_score_range(attribute, m_probability = 0.95, u_probability = NULL)
 \code{\link[=pid-class]{pid}}; \code{list}
 }
 \description{
-Deterministic and probabilistic record linkage
+Deterministic and probabilistic record linkage.
 Assign unique identifiers to records based on partial, nested or calculated probabilities.
 }
 \details{
-\bold{\code{links_wf_probabilistic()}} - A wrapper function of \code{\link{links}} with a
-with a specific \code{\link{sub_criteria}} and to achieve to achieve probabilistic record linkage
-It excludes functionalities for the nested and multi-stage linkage.
- \code{links_wf_probabilistic()} requires a \code{score_threshold} in advance.
-To help with this, \code{prob_score_range()} can be used to return the range of scores attainable for a given set of \code{attribute}, \code{m} and \code{u}-probabilities.
-Additionally, \code{id_1} and \code{id_2} can be used to link specific records pairs, aiding the review of potential scores.
+\bold{\code{links_wf_probabilistic()}} - A wrapper function of
+\code{\link{links}} with a specific \code{\link{sub_criteria}} and to
+achieve probabilistic record linkage
 
+\bold{\code{links_af_probabilistic()}} - A quicker non-batched alternative
+but with increased memory usage.
 
-\bold{\code{links_af_probabilistic()}} - A simpler version of \code{\link{links}}.
-It excludes functionalities for the batched, nested and multi-stage linkage.
-\code{links_af_probabilistic()} requires a \code{score_threshold} in advance,
-however, since it exports the match weights, the \code{score_threshold}
-can be changed after the analysis.
+\code{links_af_probabilistic()} and \code{links_wf_probabilistic()} require
+a linkage score threshold. prob_score_range() can be used to explore
+attainable score ranges and define thresholds using
+\code{\link{threshold_criteria}}. However, relative thresholds based on the
+attainable scores from the dataset as a whole or for each record pair can
+also be specified by providing values between \code{0} and \code{1}. See
+\code{help(threshold_criteria)} for further details.
+
+To supporting existing code, numeric or number_line objects passed to
+\code{score_threshold} are treated as \code{absolue_scores}.
+
+Additionally, post linkage, a custom selection of record-pairs can be
+selected as matches and passed to \code{make_pids_from_weights()} to recreate
+a new group identifier (\code{pid} object).
 }
 \examples{
 data(patient_records)
-# Weighted (probabilistic) comparison of forename, middlename and surname
-criteria_1 <- as.list(patient_records[c("forename", "middlename", "surname")])
 
-# Possible scores when m-probability is 0.95
-prob_scores <- prob_score_range(attribute = criteria_1,
-                                m_probability = 0.95,
-                                u_probability = NULL)
-\dontrun{
-# Probabilistic record linkage with 'links_af_probabilistic()'
-pids_1a <- links_af_probabilistic(attribute = criteria_1,
-                        cmp_func = exact_match,
-                        attr_threshold = 1,
-                        probabilistic = TRUE,
-                        m_probability = 0.95,
-                        score_threshold = prob_scores$mid_scorce,
-                        display = "stats")
+criteria_1 <- as.list(patient_records[c("forename", "middlename", "dateofbirth")])
+block_attr <- patient_records$surname
 
-# Equivalent with 'links_wf_probabilistic()'
-pids_1b <- links_wf_probabilistic(attribute = criteria_1,
-                                  cmp_func = exact_match,
-                                  attr_threshold = 1,
-                                  probabilistic = TRUE,
-                                  m_probability = 0.95,
-                                  score_threshold = prob_scores$mid_scorce,
-                                  display = "progress",
-                                  recursive = TRUE,
-                                  check_duplicates = TRUE)
+# Non-probabilistic comparison of forename, middlename and date of birth
+pd1a <- links_af_probabilistic(
+  attribute = criteria_1, cmp_func = exact_match,
+  probabilistic = FALSE, blocking_attribute = block_attr,
+  attr_threshold = threshold_criteria(absolute_score = 2))
 
-# Less thorough but faster equivalent with `links_wf_probabilistic()`
-pids_1c <- links_wf_probabilistic(attribute = criteria_1,
-                                  cmp_func = exact_match,
-                                  attr_threshold = 1,
-                                  probabilistic = TRUE,
-                                  m_probability = 0.95,
-                                  score_threshold = prob_scores$mid_scorce,
-                                  display = "progress",
-                                  recursive = FALSE,
-                                  check_duplicates = FALSE)
+# The same threshold expressed relative to the rage of
+attainable scores for the dataset
+pd1b <- links_af_probabilistic(
+  attribute = criteria_1, cmp_func = exact_match,
+  probabilistic = FALSE, blocking_attribute = block_attr,
+  attr_threshold = threshold_criteria(relative_to_dataset = 2/3))
 
-# Each implementation can lead to different results
-summary(pids_1a$pid)
-summary(pids_1b$pid)
-summary(pids_1c$pid)
-}
-
-# Weighted (non-probabilistic) comparison of forename, middlename and age difference
-criteria_2 <- as.list(patient_records[c("forename", "middlename", "dateofbirth")])
 age_diff <- function(x, y){
   diff <- abs(as.numeric(x) - as.numeric(y))
   wgt <-  diff \%in\% 0:(365 * 10) & !is.na(diff)
   wgt
 }
 
-pids_2a <- links_af_probabilistic(attribute = criteria_2,
-                        blocking_attribute = patient_records$surname,
-                        cmp_func = c(exact_match, exact_match, age_diff),
-                        score_threshold = number_line(3, 5),
-                        probabilistic = FALSE,
-                        display = "stats")
+# Attainable probabilistic linkage scores when m-probability is 0.95
+prob_scores <- prob_score_range(
+  attribute = criteria_1, m_probability = 0.95, u_probability = NULL)
 
-# Larger weights can be assigned to particular attributes through `cmp_func`
-# For example, a smaller age difference can contribute a higher score (e.g 0 to 3)
-age_diff_2 <- function(x, y){
-  diff <- as.numeric(abs(x - y))
-  wgt <-  diff \%in\% 0:(365 * 10) & !is.na(diff)
-  wgt[wgt] <- match(as.numeric(cut(diff[wgt], 3)), 3:1)
-  wgt
-}
-pids_2b <- links_af_probabilistic(attribute = criteria_2,
-                        blocking_attribute = patient_records$surname,
-                        cmp_func = c(exact_match, exact_match, age_diff_2),
-                        score_threshold = number_line(3, 5),
-                        probabilistic = FALSE,
-                        display = "stats")
+pd1c <- links_af_probabilistic(
+  attribute = criteria_1, cmp_func = c(exact_match, exact_match, age_diff),
+  probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+  score_threshold = threshold_criteria(absolute_score = prob_scores$mid_score))
 
-head(pids_2a$pid_weights, 10)
-head(pids_2b$pid_weights, 10)
+# An example of a combined (`OR`) threshold
+pd1d <- links_af_probabilistic(
+  attribute = criteria_1, cmp_func = c(exact_match, exact_match, age_diff),
+  probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+  score_threshold = threshold_criteria(
+    absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+    operator = 'or'))
+
+# Equivalent with `links_wf_probabilistic`
+pd1e <- links_wf_probabilistic(
+  attribute = criteria_1, cmp_func = c(exact_match, exact_match, age_diff),
+  probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+  score_threshold = threshold_criteria(
+    absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+    operator = 'or'), check_duplicates = TRUE, recursive = TRUE)
+
+# New `pid` objects reconstructed from a custom subset of record pairs
+pd1f <- links_wf_probabilistic(
+  attribute = criteria_1, cmp_func = c(exact_match, exact_match, age_diff),
+  probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+  score_threshold = threshold_criteria(
+    absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+    operator = 'or'), check_duplicates = TRUE, recursive = TRUE,
+  return_weights = TRUE)
+
+head(pd1f$pid_weights, 10)
+# Only the first record pair
+pd1g <- make_pids_from_weights(
+  pd1f$pid_weights[1,], dataset_n = length(pd1f$pid))
+
+# OR an different threshold
+new_threshold <-
+  prob_score_range(criteria_1, relative_threshold = .9)$relative_score
+pd1h <- make_pids_from_weights(
+  pd1f$pid_weights[pd1f$pid_weights$prb.weight >= new_threshold,],
+  dataset_n = length(pd1f$pid))
+
+# Fewer matches because only one record pair is selected
+table(pd1g@pid_total > 1)
+# More matches because more record pairs are selected
+table(pd1h@pid_total > 1)
 
 }
 \references{
-Fellegi, I. P., & Sunter, A. B. (1969). A Theory for Record Linkage. \emph{Journal of the Statistical Association}, 64(328), 1183 - 1210. https://doi.org/10.1080/01621459.1969.10501049
+Fellegi, I. P., & Sunter, A. B. (1969). A Theory for Record Linkage.
+ \emph{Journal of the Statistical Association}, 64(328), 1183 - 1210. https://doi.org/10.1080/01621459.1969.10501049
 
 Asher, J., Resnick, D., Brite, J., Brackbill, R., & Cone, J. (2020). An Introduction to Probabilistic Record Linkage with a Focus on Linkage Processing for WTC Registries. \emph{International journal of environmental research and public health}, 17(18), 6937. https://doi.org/10.3390/ijerph17186937.
+
 See \code{vignette("links")} for more information.
 }
 \seealso{

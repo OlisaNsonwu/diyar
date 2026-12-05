@@ -73,7 +73,7 @@ bys_count <- function(by, unique.var = NULL){
 #' @rdname bys_funcs
 #' @export
 bys_rank <- function(..., by = NULL, from_last = FALSE){
-  dfr <- bys(..., val = 1, by = by, from_last = from_last)
+  dfr <- .bys(..., val = 1, by = by, from_last = from_last)
   dfr[, rank := seq_len(.N), by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)
@@ -85,7 +85,7 @@ bys_rank <- function(..., by = NULL, from_last = FALSE){
 #' @param ordered If \code{TRUE}, the output is sequential.
 #' @export
 bys_position <- function(..., by = NULL, from_last = FALSE, ordered = TRUE){
-  dfr <- bys(..., val = 1, by = by, from_last = from_last)
+  dfr <- .bys(..., val = 1, by = by, from_last = from_last)
   vrs <- names(dfr)
   dfr[, positon := data.table::rleidv(dfr, cols = vrs[vrs != 'sn'])]
   if(!is.null(by) & ordered){
@@ -100,7 +100,7 @@ bys_position <- function(..., by = NULL, from_last = FALSE, ordered = TRUE){
 #' @rdname bys_funcs
 #' @export
 bys_val <- function(..., val, by = NULL, from_last = FALSE, na.last = TRUE){
-  dfr <- bys(..., val = val, by = by, from_last = from_last, na.last = na.last)
+  dfr <- .bys(..., val = val, by = by, from_last = from_last, na.last = na.last)
   dfr[, val := val[1], by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)
@@ -111,7 +111,7 @@ bys_val <- function(..., val, by = NULL, from_last = FALSE, na.last = TRUE){
 #' @rdname bys_funcs
 #' @export
 bys_nval <- function(..., val, by = NULL, from_last = FALSE, n = 1, nmax = FALSE, na.last = TRUE){
-  dfr <- bys(..., val = val, by = by, from_last = from_last, na.last = na.last)
+  dfr <- .bys(..., val = val, by = by, from_last = from_last, na.last = na.last)
   dfr[, val := val[ifelse(nmax & .N < n, .N, n)], by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)
@@ -185,40 +185,13 @@ bys_lead <- function(..., val, by = NULL, n = 1, from_last = FALSE){
 }
 
 #' @rdname bys_funcs
-# @export
-bys <- function(..., val, by = NULL, from_last = FALSE, na.last = TRUE){
-  if(!is.logical(from_last)) stop("`from_last` must be `TRUE` or `FALSE`!")
-  nmax <- length(list(...))
-  if(nmax > 0){
-    dfr <- data.table::data.table(...)
-    names(dfr) <- paste0('X', seq_len(length(dfr)))
-    vrs <- names(dfr)
-    dfr[, sn := seq_len(.N)]
-    if(!is.null(by)){
-      dfr[, by := by]
-    }
-    dfr[, val := val]
-
-    vrs <- c('by', vrs, 'sn')
-    vrs <- vrs[vrs %in% names(dfr)]
-    ords <- rep(1, length(vrs))
-    ords <- ifelse(from_last & !vrs %in% c('sn', 'by') , -ords, ords)
-    data.table::setorderv(dfr, vrs, ords, na.last = na.last)
-  }else{
-    if(!is.null(by)){
-      dfr <- data.table::data.table(by = by, val = val)
-      vrs <- 'by'
-    }else{
-      stop('X - At least one of `...` or `by` must be provided.', call. = FALSE)
-    }
-  }
-  return(dfr)
-}
-
-#' @rdname bys_funcs
 #' @export
 bys_shift <- function(..., val, by = NULL, n = 1, from_last = FALSE){
-  dfr <- bys(..., val = val, by = by, from_last = from_last)
+  if(missing(...)){
+    dfr <- .bys(val, val = val, by = by, from_last = from_last)
+  }else{
+    dfr <- .bys(..., val = val, by = by, from_last = from_last)
+  }
 
   if(abs(n) > nrow(dfr)){
     tgt.pos <- rep(NA, nrow(dfr))
@@ -244,7 +217,7 @@ bys_shift <- function(..., val, by = NULL, n = 1, from_last = FALSE){
 #' @rdname bys_funcs
 #' @export
 bys_func <- function(..., val, by = NULL, from_last = FALSE, func = sum){
-  dfr <- bys(..., val = val, by = by, from_last = from_last)
+  dfr <- .bys(..., val = val, by = by, from_last = from_last)
   dfr[, val := func(val), by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)

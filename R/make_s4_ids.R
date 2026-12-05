@@ -211,14 +211,8 @@ make_episodes <- function(
 }
 
 #' @rdname make_s4_ids
-make_pids <- function(y_pos,
-                      x_pos,
-                      x_val,
-                      link_id,
-                      pid_cri,
-                      data_source,
-                      data_links,
-                      iteration){
+make_pids <- function(
+    y_pos, x_pos, x_val, link_id, pid_cri, data_source, data_links, iteration){
   pids <- new("pid", .Data = as.integer(y_pos))
 
   if(!missing_wf.null(iteration)){
@@ -271,4 +265,21 @@ make_pids <- function(y_pos,
   }
 
   return(pids)
+}
+
+#' @rdname make_s4_ids
+#' @param wgt \code{[data.frame]}. Pid weights created by
+#' \code{\link{links_wf_probabilistic}} and \code{\link{links_af_probabilistic}}.
+make_pids_from_weights <- function(wgt, dataset_n){
+  wgt <- wgt[c("sn_x", "sn_y")]
+  group_id <- make_ids(wgt$sn_x, wgt$sn_y, dataset_n)
+  pid <- make_pids(
+    y_pos = group_id$group_id,
+    x_pos = group_id$sn,
+    pid_cri = as.integer(group_id$linked),
+    iteration = rep(1L, length(group_id$sn)),
+    link_id = sapply(group_id$link_id, identity)
+    # ,data_source = data_source
+  )
+  return(pid)
 }

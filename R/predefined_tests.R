@@ -40,6 +40,7 @@ range_match <- function(x, y, range = 10){
 #' @param probabilistic If \code{TRUE}, matches determined through a score derived base on Fellegi-Sunter model for probabilistic linkage. See \code{\link{links_wf_probabilistic}}.
 #' @param score_threshold Score threshold determining matched or linked records. See \code{\link{links_wf_probabilistic}}.
 #' @param return_weights If \code{TRUE}, returns the match-weights and score-thresholds for record pairs.
+#' @param missing_proxies \code{[atomic]} Values to be treated as missing data.
 #' @details
 #' \bold{\code{prob_link()}} - Test that a record-pair relate to the same entity based on Fellegi and Sunter (1969) model for deciding if two records belong to the same entity.
 #'
@@ -65,15 +66,12 @@ range_match <- function(x, y, range = 10){
 #' For example, if the values of the record-pair have \code{u}-probabilities of \code{0.1} and \code{0.2} respectively,
 #' then the \code{u}-probability for the pair will be \code{0.02}.
 #'
-#' Missing data (\code{NA}) are considered non-matches and assigned a \code{u}-probability of \code{0}.
+#' Missing data (\code{missing_proxies}) are considered non-matches and assigned a \code{u}-probability of \code{0}.
 #'
 #' @export
-prob_link <- function(x, y,
-                      cmp_func,
-                      attr_threshold,
-                      score_threshold,
-                      probabilistic,
-                      return_weights = FALSE){
+prob_link <- function(
+    x, y, cmp_func, attr_threshold, score_threshold, probabilistic,
+    return_weights = FALSE, missing_proxies = NA){
   # Data validation
   err <- list(x = class(x), y = class(y))
   err <- lapply(err, function(x){
@@ -129,34 +127,34 @@ prob_link <- function(x, y,
     stop(err, call. = TRUE)
   }
 
-  thresh_repo <- prep_cmps_thresh(attr_nm = attr_nm,
-                                  cmp_func = cmp_func,
-                                  attr_threshold = attr_threshold,
-                                  score_threshold = score_threshold)
+  thresh_repo <- prep_cmps_thresh(
+    attr_nm = attr_nm, cmp_func = cmp_func, attr_threshold = attr_threshold,
+    score_threshold = score_threshold)
   cmp_func <- thresh_repo$cmp_func
   attr_threshold <- thresh_repo$attr_threshold
   score_threshold <- thresh_repo$score_threshold
 
   # Weights
-  wts <- lapply(seq_len(attr_n), function(i){
+  wts <- c()
+  for(i in seq_len(attr_n)){
     curr_func <- cmp_func[[i]]
-    wts <- curr_func(x$attribute[[i]],
-                     y$attribute[[i]])
-    wts[is.na(wts)] <- 0
-    wts
-  })
-
-  out_2 <- sapply(wts, identity)
-
-  if(is.null(nrow(out_2))){
-    sum_wt <- sum(out_2)
-  }else{
-    sum_wt <- rowSums(out_2)
+    i.wts <- curr_func(x$attribute[[i]], y$attribute[[i]])
+    i.wts[i.wts %in% missing_proxies] <- 0
+    wts[length(wts) + seq_len(length(i.wts))] <- i.wts
   }
+
+  wts <- out_2 <- matrix(wts, ncol = attr_n)
+  sum_wt <- rowSums(out_2)
 
   # If weight based, matches are assigned based on the results of the comparators
   if(isFALSE(probabilistic)){
-    lgk <- (sum_wt >= as.numeric(score_threshold@start) & sum_wt <= as.numeric(right_point(score_threshold)))
+    score_threshold <- reframe(
+      score_threshold, function(x){
+        attrs(
+          wgt = sum_wt, thresh = x, min.obs.wgt = 0, max.obs.wgt = attr_n,
+          min.pos.wgt = 0, max.pos.wgt = attr_n)
+      })
+    lgk <- eval_sub_criteria(score_threshold)$logical_test
   }else{
     lgk <- rep(NA_real_, length(sum_wt))
   }
@@ -166,11 +164,7 @@ prob_link <- function(x, y,
   }
 
   out_a <- cbind(out_2, sum_wt, lgk)
-  out_a <- cbind(
-    as.matrix(x$sn[[1]]),
-    as.matrix(y$sn[[1]]),
-    out_a
-  )
+  out_a <- cbind(as.matrix(x$sn[[1]]), as.matrix(y$sn[[1]]), out_a)
 
   cl.names <- c("sn_x", "sn_y", paste0("cmp.", attr_nm), "cmp.weight", "record.match")
   colnames(out_a) <- cl.names
@@ -185,18 +179,26 @@ prob_link <- function(x, y,
   }
 
   # If probability based, matches are based on scores derived from m- and u-probabilities
-  pwts <- sapply(seq_len(attr_n), function(i){
-    pwts <- rep(0, length(wts[[i]]))
+  pwts <- min_score <- max_score <- c()
+
+  for(i in seq_len(attr_n)){
+    i.pwts <- rep(NA, length(wts[,i]))
     # Agreement/disagreement based on string comparators
-    curr_match <- (wts[[i]])
-    curr_match <- (curr_match >= as.numeric(attr_threshold[i]@start) & curr_match <= as.numeric(right_point(attr_threshold[i])))
+    curr_match <- (wts[,i])
+    attr_threshold[[i]] <- reframe(
+      attr_threshold[[i]], function(x){
+        attrs(
+          wgt = curr_match, thresh = x, min.obs.wgt = 0, max.obs.wgt = 1,
+          min.pos.wgt = 0, max.pos.wgt = 1)
+      })
+    curr_match <- eval_sub_criteria(attr_threshold[[i]])$logical_test
     curr_match <- curr_match & !is.na(curr_match)
 
     curr_uprob <- x$u_probability[[i]]
     curr_mprob <- x$m_probability[[i]]
 
-    lgk <- which(!is.na(x$attribute[[i]]) &
-                   !is.na(y$attribute[[i]]))
+    lgk <- !x$attribute[[i]] %in% missing_proxies &
+      !y$attribute[[i]] %in% missing_proxies
 
     curr_uprob[lgk] <- curr_uprob[lgk] * (y$u_probability[[i]])[lgk]
     curr_mprob[lgk] <- curr_mprob[lgk] * (y$m_probability[[i]])[lgk]
@@ -206,31 +208,52 @@ prob_link <- function(x, y,
     # disagreements
     pwts_b <- log2((1 - curr_mprob)/(1 - curr_uprob))
 
+    pwts_a[!lgk] <- pwts_b[!lgk] <- 0
+
     if(length(pwts_a) == 1){
       pwts_a <- rep(pwts_a, length(curr_match))
     }
     if(length(pwts_b) == 1){
       pwts_b <- rep(pwts_b, length(curr_match))
     }
-    pwts <- pwts_a
-    pwts[!curr_match] <- pwts_b[!curr_match]
-    pwts
-  })
+    i.pwts <- pwts_a
+    i.pwts[!curr_match] <- pwts_b[!curr_match]
 
-  if(is.null(nrow(pwts))){
-    sum_wt <- sum(pwts)
-  }else{
-    sum_wt <- rowSums(pwts)
+    pwts[length(pwts) + seq_len(length(i.pwts))] <- i.pwts
+    max_score[length(max_score) + seq_len(length(i.pwts))] <- pwts_a
+    min_score[length(min_score) + seq_len(length(i.pwts))] <- pwts_b
   }
-  lgk <- (sum_wt >= as.numeric(score_threshold@start) & sum_wt <= as.numeric(right_point(score_threshold)))
+
+  pwts <- matrix(pwts, ncol = attr_n)
+  sum_wt <- rowSums(pwts)
+
+  max_score <- rowSums(matrix(max_score, ncol = attr_n))
+  min_score <- rowSums(matrix(min_score, ncol = attr_n))
+
+  if(length(x$attribute[[1]]) == 1){
+    lgk <- FALSE
+  }else{
+    idl_scrs <- prob_score_range(
+      x$attribute, m_probability = x$m_probability,
+      u_probability = x$u_probability)
+    score_threshold <- reframe(
+      score_threshold, function(x){
+        attrs(
+          wgt = sum_wt, thresh = x, min.obs.wgt = min_score,
+          max.obs.wgt = max_score, min.pos.wgt = idl_scrs$minimum_score,
+          max.pos.wgt = idl_scrs$maximum_score)
+      })
+    lgk <- eval_sub_criteria(score_threshold)
+    lgk <- lgk$logical_test
+  }
+
   if(isTRUE(return_weights)){
     if(is.null(ncol(pwts))){
       pwts <- t(pwts)
     }
-    out_b <- cbind(pwts, sum_wt, as.logical(lgk))
-    colnames(out_b) <- c(paste0("prb.", attr_nm),
-                         "prb.weight",
-                         "record.match")
+    out_b <- cbind(pwts, min_score, max_score, sum_wt, as.logical(lgk))
+    colnames(out_b) <-
+      c(paste0("prb.", attr_nm),"min.weight", "max.weight", "prb.weight", "record.match")
     return(cbind(out_a, out_b))
   }else{
     return(lgk)
@@ -244,3 +267,50 @@ true <- function(x, y) TRUE
 #' @rdname predefined_tests
 #' @export
 false <- function(x, y) FALSE
+
+#' @rdname predefined_tests
+#' @export
+cmp_absolute_score <- function(x, y){
+  rel.th1 <- as.numeric(x$thresh@start); rel.th2 <- right_point(x$thresh)
+  x$wgt >= rel.th1 & x$wgt <= rel.th2
+}
+
+#' @rdname predefined_tests
+#' @export
+cmp_relative_to_pair <- function(x, y){
+  if(x$thresh@start == 0){
+    rel.th1 <- x$min.obs.wgt
+  }else if(x$thresh@start == 1){
+    rel.th1 <- x$max.obs.wgt
+  }else{
+    rel.th1 <- ((x$max.obs.wgt - x$min.obs.wgt) * x$thresh@start) + x$min.obs.wgt
+  }
+  if(right_point(x$thresh) == 0){
+    rel.th2 <- x$min.obs.wgt
+  }else if(right_point(x$thresh) == 1){
+    rel.th2 <- x$max.obs.wgt
+  }else{
+    rel.th2 <- ((x$max.obs.wgt - x$min.obs.wgt) * right_point(x$thresh)) + x$min.obs.wgt
+  }
+  x$wgt >= rel.th1 & x$wgt <= rel.th2
+}
+
+#' @rdname predefined_tests
+#' @export
+cmp_relative_to_dataset <- function(x, y){
+  if(x$thresh@start == 0){
+    rel.th1 <- x$min.pos.wgt
+  }else if(x$thresh@start == 1){
+    rel.th1 <- x$max.pos.wgt
+  }else{
+    rel.th1 <- ((x$max.pos.wgt - x$min.pos.wgt) * x$thresh@start) + x$min.pos.wgt
+  }
+  if(right_point(x$thresh) == 0){
+    rel.th2 <- x$min.pos.wgt
+  }else if(right_point(x$thresh) == 1){
+    rel.th2 <- x$max.pos.wgt
+  }else{
+    rel.th2 <- ((x$max.pos.wgt - x$min.pos.wgt) * right_point(x$thresh)) + x$min.pos.wgt
+  }
+  x$wgt >= rel.th1 & x$wgt <= rel.th2
+}

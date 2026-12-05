@@ -138,6 +138,9 @@ sub_criteria <- function(
   attr <- list(...)
   sub_cris <- lapply(1:length(attr), function(i){
     x <- c(attr[i], match_funcs[i], equal_funcs[i])
+    for(i in 1:3){
+      attr(x[[i]], 'label') <- names(x[i])
+    }
     names(x) <- c('attribute', 'match_func', 'equal_func')
     return(x)
   })
@@ -178,9 +181,9 @@ print.sub_criteria <- function(x, ...){
 #' @export
 format.sub_criteria <- function(x, show_levels = FALSE, ...){
   if(isTRUE(show_levels)){
-    cat(paste0("logical_test-", fmt_sub_criteria(x, show_levels = show_levels), "\n"))
+    cat(paste0("logical_test-", .fmt_sub_criteria(x, show_levels = show_levels), "\n"))
   }else{
-    cat(paste0(fmt_sub_criteria(x, show_levels = show_levels), "\n"))
+    cat(paste0(.fmt_sub_criteria(x, show_levels = show_levels), "\n"))
   }
 }
 

@@ -23,6 +23,7 @@
 #' @param ignore_same_source \code{[logical]} If \code{TRUE}, only record-pairs from a different \code{data_source} are created and compared.
 #' @param batched \code{[character]} Determines if record-pairs are created and compared in batches. Options are \code{"yes"}, \code{"no"} or \code{"semi"}.
 #' @param stepwise_method \code{[character]} Determines how matches identified at earlier linkage stages are handled in subsequent stages. Options are \code{"expand_with_priority"} (default), \code{"expand_without_priority"}, \code{"exclude_previous_matches"}, and \code{"shrink_to_last_match"}. See \code{Details}.
+#' @param missing_proxies \code{[atomic]} Values to be treated as missing data.
 #' @return \code{\link[=pid-class]{pid}}; \code{list}
 #'
 #' @seealso \code{\link{links_af_probabilistic}}; \code{\link{episodes}};
@@ -42,7 +43,7 @@
 #' Therefore, the order of attributes in `criteria` should reflect their intended
 #' relevance to the linkage process (e.g. low-to-high or high-to-low).
 #'
-#' Records with missing data (\code{NA}) for each \code{criteria} are
+#' Records with missing data (\code{missing_proxies}) for each \code{criteria} are
 #' skipped at the respective stage, while records with
 #' missing data \code{strata} are skipped from every stage.
 #'
@@ -147,7 +148,8 @@ links <- function(
     repeats_allowed = FALSE,
     permutations_allowed = FALSE,
     ignore_same_source = FALSE,
-    stepwise_method = 'expand_with_priority'){
+    stepwise_method = 'expand_with_priority',
+    missing_proxies = NA){
   tm_a <- Sys.time()
   #
   web <- list(repo = list(
@@ -299,8 +301,9 @@ links <- function(
   web$mxp_cri <- length(web$match.cri$criteria) + 1L
   web$repo$pid_cri <- rep(web$mxp_cri, web$n.row)
   #
+
   if(!is.null(web$repo$strata)) {
-    web$ite.tmp$exc_strata_lgk <- is.na(web$repo$strata)
+    web$ite.tmp$exc_strata_lgk <- web$repo$strata %in% missing_proxies
   }else{
     web$ite.tmp$exc_strata_lgk <- FALSE
   }
@@ -361,7 +364,7 @@ links <- function(
     # Records considered for linkage in the current stage
     web$ite.tmp$inc_lgk <-
       # missing values for current stage/attribute
-      !is.na(web$repo$cri_level) &
+      !web$repo$cri_level %in% missing_proxies &
       # skipped strata
       !web$ite.tmp$exc_strata_lgk
     # unique values for current stage/attribute
@@ -430,19 +433,9 @@ links <- function(
 
     #
     if(isTRUE(web$options$is_nested)){
-      tmp.func.1 <- function(x){
-        if(length(x) == 1){
-          exc_indx <- Inf
-        }else{
-          exc_indx <- which(is.na(x))
-        }
-        return(exc_indx)
-      }
-      tmp.func.2 <- function(x){
-        rc_dv(x = x, func = tmp.func.1)
-      }
-      mVal.indx <- attr_eval(web$cri.tmp$sub.cri[[1]],
-                             simplify = TRUE, func = tmp.func.2)
+      tmp.func.1 <- function(x) if(length(x) == 1) Inf else which(x %in% missing_proxies)
+      mVal.indx <- flatten_list(unpack_sub_criteria(web$cri.tmp$sub.cri[[1]], part = 'attribute'))
+      mVal.indx <- unlist(lapply(mVal.indx, tmp.func.1), use.names = FALSE)
       if(Inf %in% mVal.indx){
         web$ite.tmp$cri_inc_indx <- numeric()
       }else{
@@ -563,14 +556,6 @@ links <- function(
           y_pos = web$rec.pairs$tr_pos,
           check_duplicates = web$options$check_duplicates)
 
-        # web$export.nm <- names(web$rec.pairs$rec.match)
-        # web$export.nm <- web$export.nm[!grepl("^logical|^equal", web$export.nm)]
-        # browser()
-        # if(length(web$export.nm) > 0){
-        #   web$export[[paste0("i.", web$ite)]] <-
-        #     web$rec.pairs$rec.match[web$export.nm]
-        #   web$rec.pairs$rec.match[web$export.nm] <- NULL
-        # }
         tmp.mf.vrs <- grep('^mf', names(web$rec.pairs$rec.match), value = FALSE)
         tmp.ef.vrs <- grep('^ef', names(web$rec.pairs$rec.match), value = FALSE)
         if(length(tmp.mf.vrs) > 0){
@@ -957,7 +942,7 @@ links_af_dt <- function(
     iteration = as.integer(stg), data_links = data_links,
     link_id = unlist(as.list(repo)[cols], use.names = FALSE),
     data_source = data_source
-    )]
+  )]
   return(repo$pid)
 }
 

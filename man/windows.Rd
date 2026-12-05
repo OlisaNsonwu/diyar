@@ -41,7 +41,7 @@ Covert between \code{windows} and \code{case_lengths} or \code{recurrence_length
 \bold{\code{index_window}} - Returns the \code{case_length} or \code{recurrence_length}
 required to cover the supplied date or period.
 
-\bold{\code{epid_window}} - Returns the equivalent \code{case_length} or \code{recurrence_length} in other episode units.
+\bold{\code{epid_units}} - Returns the equivalent \code{case_length} or \code{recurrence_length} in other episode units.
 
 \bold{\code{index_window(date = x)}} is a convenience function for \bold{\code{epid_lengths(date = x, window = x)}}.
 }
