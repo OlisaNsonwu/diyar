@@ -1708,9 +1708,9 @@ random_colors <- function(n, alpha, theme = 'any'){
     for (i in 2:length(matches)) {
       for (k in grep('logical|equal', names(matches[[i]]), value = TRUE)) {
         matches[[1]][[k]] <- matches[[1]][[k]] + matches[[i]][[k]]
-        if(operator == "or"){
+        if(operator == "or" & k != 'equal_test'){
           matches[[1]][[k]] <- as.logical(matches[[1]][[k]])
-        }else if (operator == "and"){
+        }else if (operator == "and" | k == 'equal_test'){
           matches[[1]][[k]] <- matches[[1]][[k]] == attr_n
         }
       }

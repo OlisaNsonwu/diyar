@@ -59,6 +59,9 @@
 - `make_ids()` - corresponding `link_id` added to its output.
 - `links_af_probabilistic()` and `links_wf_probabilistic()` - The output
   of each `cmp_func` must be a value 0 and 1 (inclusive).
+- `check_duplicates` in `links()` - Description corrected. The
+  documented behaviors of `check_duplicates = TRUE` and
+  `check_duplicates = FALSE` was previously reversed.
 
 ## Bug fixes
 

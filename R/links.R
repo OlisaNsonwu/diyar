@@ -15,7 +15,7 @@
 #' @param expand \code{[logical]}. If \code{TRUE}, a record-group gains new records if a match is found at the next stage of the linkage process. \emph{Not interchangeable with \code{shrink}}.
 #' @param shrink \code{[logical]}. If \code{TRUE}, a record-group loses existing records if no match is found at the next stage of the linkage process. \emph{Not interchangeable with \code{expand}}.
 #' @param recursive \code{[logical|character]}. If \code{TRUE}, within each iteration of the process, a match can spawn new matches. Ignored when \code{batched} is \code{"no"}.
-#' @param check_duplicates \code{[logical]}. If \code{TRUE}, within each iteration of the process, duplicates values of an attribute are not checked. The outcome of the logical test on the first instance of the value will be recycled for the duplicate values. Ignored when \code{batched} is \code{"no"}.
+#' @param check_duplicates \code{[logical]}. If \code{FALSE}, within each iteration of the process, duplicates values of an attribute are not checked. The outcome of the logical test on the first instance of the value will be recycled for the duplicate values. Ignored when \code{batched} is \code{"no"}.
 #' @param display \code{[character]}. Display progress update and/or generate a linkage report for the analysis. Options are; \code{"none"} (default), \code{"progress"}, \code{"stats"}, \code{"none_with_report"}, \code{"progress_with_report"} or \code{"stats_with_report"}.
 #' @param tie_sort \code{[atomic]}. Preferential order for breaking match ties within an iteration of record linkage. See \code{\link{custom_sort}}.
 #' @param repeats_allowed \code{[logical]} If \code{TRUE}, self-pairs (e.g. A-A, B-B) are created and compared. Only used when \code{batched} is \code{"no"}.

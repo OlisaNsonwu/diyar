@@ -77,7 +77,7 @@ The \code{FALSE} option is retained for backward compatibility and is equivalent
 
 \item{recursive}{\code{[logical|character]}. If \code{TRUE}, within each iteration of the process, a match can spawn new matches. Ignored when \code{batched} is \code{"no"}.}
 
-\item{check_duplicates}{\code{[logical]}. If \code{TRUE}, within each iteration of the process, duplicates values of an attribute are not checked. The outcome of the logical test on the first instance of the value will be recycled for the duplicate values. Ignored when \code{batched} is \code{"no"}.}
+\item{check_duplicates}{\code{[logical]}. If \code{FALSE}, within each iteration of the process, duplicates values of an attribute are not checked. The outcome of the logical test on the first instance of the value will be recycled for the duplicate values. Ignored when \code{batched} is \code{"no"}.}
 
 \item{tie_sort}{\code{[atomic]}. Preferential order for breaking match ties within an iteration of record linkage. See \code{\link{custom_sort}}.}
 

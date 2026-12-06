@@ -34,20 +34,23 @@ contact or network analyses e.t.c.
 The main functions are `links()`, `episodes()` and `partitions()`. They
 are flexible in regards to how they compare records, as well as what are
 considered matches. Their functionality can sometimes overlap however,
-each is better suited to particular use cases:
+each is better suited to particular use cases. At a high level these
+are:
 
-- `links()` - link records with no relevance to an index record. For
-  example, deterministic record linkage
-- `episodes()` - link records in relation to an index record. For
-  example, contact and network analysis.  
-- `partitions()` - link records in relation to a fixed interval.
+- `links()` - link records that meet certain rules or conditions. For
+  example, deterministic and probabilistic record linkage.
+- `episodes()` - link dated records within a certain duration of each
+  other. For example, infection windows and contact and network
+  analysis.  
+- `partitions()` - link records within a fixed period in time.
 
 ## links()
 
-**Key features;**
+**Key features**
 
-- multi-stage record linkage. Here, multiple linkage criteria are
-  assessed in a specified order of priority.
+- **Multi-stage record linkage:** Assess multiple linkage criteria
+  (`criteria`) and consolidate the results in a variety of ways
+  (`stepwise_method`).
 
 ``` r
 library(diyar)
@@ -60,36 +63,25 @@ dfr_stages$id.1 <- links(criteria = as.list(dfr_stages[priority_order_1]))
 dfr_stages$id.2 <- links(criteria = as.list(dfr_stages[priority_order_2]))
 ```
 
-- create and use complex rules for record matching. This is done with a
-  `sub_criteria()`.
+- **Nested and combined match rules:** Create and use complex match
+  rules (`sub_criteria()`).
 
 ``` r
+# Rule 1: The same `hair_colour` `OR` `age`-difference of 10 years
 sub.cri.1 <- sub_criteria(
-  hair.color = dfr_stages$hair_colour,
-  age = dfr_stages$age,
-  match_funcs = c(
-    "exact" = exact_match,
-    "age.range" = range_match)
-)
+  hair.color = dfr_stages$hair_colour, age = dfr_stages$age,
+  match_funcs = c("exact" = exact_match, "age.range" = range_match))
+
+# Rule 2 - The same last word in `branch_office` name `OR` a different `age` 
 last_word_wf <- function(x) tolower(gsub("^.* ", "", x))
 last_word_cmp <- function(x, y) last_word_wf(x) == last_word_wf(y)
 not_equal <- function(x, y) x != y
 sub.cri.2 <- sub_criteria(
-  dfr_stages$branch_office, 
-  dfr_stages$age,
-  match_funcs = c(
-    "last.word" = last_word_cmp,
-    "not.equal" = not_equal)
-)
+  dfr_stages$branch_office, dfr_stages$age,
+  match_funcs = c("last.word" = last_word_cmp ,"not.equal" = not_equal))
+
+# Nested Match Rule - Record that satisfy either Rules 1 `AND` 2
 sub.cri.3 <- sub_criteria(sub.cri.1, sub.cri.2, operator = "and")
-sub.cri.1
-#> {
-#> exact(hair.color) OR age.range(age)
-#> }
-sub.cri.2
-#> {
-#> last.word(Republic of Ghana,France,NA ...) OR not.equal(30,30,30 ...)
-#> }
 sub.cri.3
 #> {
 #>   {
@@ -99,164 +91,138 @@ sub.cri.3
 #>   last.word(Republic of Ghana,France,NA ...) OR not.equal(30,30,30 ...)
 #>   }
 #> }
+
 dfr_stages$id.3 <- links(
-  criteria = "place_holder",
-  sub_criteria = list("cr1" = sub.cri.3)
-)
+  criteria = "place_holder", sub_criteria = list("cr1" = sub.cri.3))
+
+# Results
 dfr_stages
 #>   age hair_colour     branch_office          id.1          id.2          id.3
 #> 1  30       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)
-#> 2  30        Teal            France P.4 (CRI 003) P.2 (CRI 001) P.2 (CRI 001)
+#> 2  30        Teal            France P.4 (CRI 002) P.2 (CRI 001) P.2 (CRI 001)
 #> 3  30        <NA>              <NA> P.3 (No hits) P.3 (No hits) P.3 (No hits)
-#> 4  30       Green              <NA> P.4 (CRI 001) P.2 (CRI 003) P.4 (No hits)
+#> 4  30       Green              <NA> P.4 (CRI 001) P.2 (CRI 002) P.4 (No hits)
 #> 5  30       Green            France P.4 (CRI 001) P.2 (CRI 001) P.2 (CRI 001)
 #> 6  30  Dark brown             Ghana P.6 (No hits) P.6 (No hits) P.1 (CRI 001)
 #> 7  30       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)
 ```
 
-There are variations of `links()` like `links_wf_probabilistic()` and
-`links_af_probabilistic()` for specific use cases such as probabilistic
-record linkage.
-
 ## episodes()
 
-**Key features;**
+**Key features**
 
-- link records within a specified period from an index record.
+- **Episode windows:** Link events (dated records) with a specified
+  duration  
+  (`case_length` or `recurrence_length`) from an index event.
 
 ``` r
 dfr_2 <- data.frame(date = as.Date("2020-01-01") + c(1:5, 10:15, 20:25))
+# Record grouped into 2-day difference episodes windows
 dfr_2$id.1 <- episodes(
-  date = dfr_2$date, case_length = 2,
-  episodes_max = 1)
+  date = dfr_2$date, case_length = 2, episodes_max = 1, group_stats = 'case_nm')
 ```
 
-- change the index record.
+- **Index events:** Select index records to determine where episode
+  tracking begins.
 
 ``` r
+# Custom preference for selecting index records
 dfr_2$pref <- c(rep(2, 8), 1, rep(2, 8))
 dfr_2$id.2 <- episodes(
-  date = dfr_2$date, case_length = number_line(-2, 2),
-  episodes_max = 1, 
-  custom_sort = dfr_2$pref)
+  date = dfr_2$date, case_length = number_line(-2, 2), episodes_max = 1, 
+  custom_sort = dfr_2$pref, group_stats = 'case_nm')
 ```
 
-- add a recurrence period
+- **Recurrence windows:** Add an additional period beyond the initial
+  window where events can recur
 
 ``` r
+# The event repeats within 1-day difference of the previous event until there 
+# are no further events
 dfr_2$id.3 <- episodes(
-  date = dfr_2$date, case_length = number_line(-2, 2), 
-  episode_type = "rolling", recurrence_length = 1,
-  episodes_max = 1, rolls_max = 1)
+  date = dfr_2$date, case_length = 2, episode_type = "rolling", rolls_max = 1,
+  recurrence_length = 1, episodes_max = 1, group_stats = 'case_nm')
 ```
 
-- link overlapping periods
+- **Event periods:** Links events with a start and end point.
 
 ``` r
-dfr_2$period <- number_line(dfr_2$date, dfr_2$date + 5)
+event_periods <- number_line(dfr_2$date, dfr_2$date + 5)
+# Link periods that overlap with index period 
 dfr_2$id.4 <- episodes(
-  date = dfr_2$period, case_length = index_window(dfr_2$period),
-  episodes_max = 1)
+  date = event_periods, case_length = index_window(event_periods),
+  episodes_max = 1, group_stats = 'case_nm')
+# Link periods that overlap with 5-day difference before and after 
+# the end of the index period 
+dfr_2$id.5 <- episodes(
+  date = event_periods, episodes_max = 1, group_stats = 'case_nm',
+  case_length = expand_number_line(index_window(event_periods), 5))
 dfr_2
-#>          date                              id.1 pref
-#> 1  2020-01-02 E.01 2020-01-02 -> 2020-01-04 (C)    2
-#> 2  2020-01-03 E.01 2020-01-02 -> 2020-01-04 (D)    2
-#> 3  2020-01-04 E.01 2020-01-02 -> 2020-01-04 (D)    2
-#> 4  2020-01-05 E.04 2020-01-05 == 2020-01-05 (S)    2
-#> 5  2020-01-06 E.05 2020-01-06 == 2020-01-06 (S)    2
-#> 6  2020-01-11 E.06 2020-01-11 == 2020-01-11 (S)    2
-#> 7  2020-01-12 E.07 2020-01-12 == 2020-01-12 (S)    2
-#> 8  2020-01-13 E.08 2020-01-13 == 2020-01-13 (S)    2
-#> 9  2020-01-14 E.09 2020-01-14 == 2020-01-14 (S)    1
-#> 10 2020-01-15 E.10 2020-01-15 == 2020-01-15 (S)    2
-#> 11 2020-01-16 E.11 2020-01-16 == 2020-01-16 (S)    2
-#> 12 2020-01-21 E.12 2020-01-21 == 2020-01-21 (S)    2
-#> 13 2020-01-22 E.13 2020-01-22 == 2020-01-22 (S)    2
-#> 14 2020-01-23 E.14 2020-01-23 == 2020-01-23 (S)    2
-#> 15 2020-01-24 E.15 2020-01-24 == 2020-01-24 (S)    2
-#> 16 2020-01-25 E.16 2020-01-25 == 2020-01-25 (S)    2
-#> 17 2020-01-26 E.17 2020-01-26 == 2020-01-26 (S)    2
-#>                                 id.2                              id.3
-#> 1  E.01 2020-01-02 == 2020-01-02 (S) E.01 2020-01-02 -> 2020-01-05 (C)
-#> 2  E.02 2020-01-03 == 2020-01-03 (S) E.01 2020-01-02 -> 2020-01-05 (D)
-#> 3  E.03 2020-01-04 == 2020-01-04 (S) E.01 2020-01-02 -> 2020-01-05 (D)
-#> 4  E.04 2020-01-05 == 2020-01-05 (S) E.01 2020-01-02 -> 2020-01-05 (R)
-#> 5  E.05 2020-01-06 == 2020-01-06 (S) E.05 2020-01-06 == 2020-01-06 (S)
-#> 6  E.06 2020-01-11 == 2020-01-11 (S) E.06 2020-01-11 == 2020-01-11 (S)
-#> 7  E.09 2020-01-12 -> 2020-01-16 (D) E.07 2020-01-12 == 2020-01-12 (S)
-#> 8  E.09 2020-01-12 -> 2020-01-16 (D) E.08 2020-01-13 == 2020-01-13 (S)
-#> 9  E.09 2020-01-12 -> 2020-01-16 (C) E.09 2020-01-14 == 2020-01-14 (S)
-#> 10 E.09 2020-01-12 -> 2020-01-16 (D) E.10 2020-01-15 == 2020-01-15 (S)
-#> 11 E.09 2020-01-12 -> 2020-01-16 (D) E.11 2020-01-16 == 2020-01-16 (S)
-#> 12 E.12 2020-01-21 == 2020-01-21 (S) E.12 2020-01-21 == 2020-01-21 (S)
-#> 13 E.13 2020-01-22 == 2020-01-22 (S) E.13 2020-01-22 == 2020-01-22 (S)
-#> 14 E.14 2020-01-23 == 2020-01-23 (S) E.14 2020-01-23 == 2020-01-23 (S)
-#> 15 E.15 2020-01-24 == 2020-01-24 (S) E.15 2020-01-24 == 2020-01-24 (S)
-#> 16 E.16 2020-01-25 == 2020-01-25 (S) E.16 2020-01-25 == 2020-01-25 (S)
-#> 17 E.17 2020-01-26 == 2020-01-26 (S) E.17 2020-01-26 == 2020-01-26 (S)
-#>                      period                              id.4
-#> 1  2020-01-02 -> 2020-01-07 E.01 2020-01-02 -> 2020-01-11 (C)
-#> 2  2020-01-03 -> 2020-01-08 E.01 2020-01-02 -> 2020-01-11 (D)
-#> 3  2020-01-04 -> 2020-01-09 E.01 2020-01-02 -> 2020-01-11 (D)
-#> 4  2020-01-05 -> 2020-01-10 E.01 2020-01-02 -> 2020-01-11 (D)
-#> 5  2020-01-06 -> 2020-01-11 E.01 2020-01-02 -> 2020-01-11 (D)
-#> 6  2020-01-11 -> 2020-01-16 E.06 2020-01-11 -> 2020-01-16 (S)
-#> 7  2020-01-12 -> 2020-01-17 E.07 2020-01-12 -> 2020-01-17 (S)
-#> 8  2020-01-13 -> 2020-01-18 E.08 2020-01-13 -> 2020-01-18 (S)
-#> 9  2020-01-14 -> 2020-01-19 E.09 2020-01-14 -> 2020-01-19 (S)
-#> 10 2020-01-15 -> 2020-01-20 E.10 2020-01-15 -> 2020-01-20 (S)
-#> 11 2020-01-16 -> 2020-01-21 E.11 2020-01-16 -> 2020-01-21 (S)
-#> 12 2020-01-21 -> 2020-01-26 E.12 2020-01-21 -> 2020-01-26 (S)
-#> 13 2020-01-22 -> 2020-01-27 E.13 2020-01-22 -> 2020-01-27 (S)
-#> 14 2020-01-23 -> 2020-01-28 E.14 2020-01-23 -> 2020-01-28 (S)
-#> 15 2020-01-24 -> 2020-01-29 E.15 2020-01-24 -> 2020-01-29 (S)
-#> 16 2020-01-25 -> 2020-01-30 E.16 2020-01-25 -> 2020-01-30 (S)
-#> 17 2020-01-26 -> 2020-01-31 E.17 2020-01-26 -> 2020-01-31 (S)
+#>          date     id.1 pref     id.2     id.3     id.4     id.5
+#> 1  2020-01-02 E.01 (C)    2 E.01 (S) E.01 (C) E.01 (C) E.01 (C)
+#> 2  2020-01-03 E.01 (D)    2 E.02 (S) E.01 (D) E.01 (D) E.01 (D)
+#> 3  2020-01-04 E.01 (D)    2 E.03 (S) E.01 (D) E.01 (D) E.01 (D)
+#> 4  2020-01-05 E.04 (S)    2 E.04 (S) E.01 (R) E.01 (D) E.01 (D)
+#> 5  2020-01-06 E.05 (S)    2 E.05 (S) E.05 (S) E.01 (D) E.01 (D)
+#> 6  2020-01-11 E.06 (S)    2 E.06 (S) E.06 (S) E.06 (S) E.01 (D)
+#> 7  2020-01-12 E.07 (S)    2 E.09 (D) E.07 (S) E.07 (S) E.01 (D)
+#> 8  2020-01-13 E.08 (S)    2 E.09 (D) E.08 (S) E.08 (S) E.08 (S)
+#> 9  2020-01-14 E.09 (S)    1 E.09 (C) E.09 (S) E.09 (S) E.09 (S)
+#> 10 2020-01-15 E.10 (S)    2 E.09 (D) E.10 (S) E.10 (S) E.10 (S)
+#> 11 2020-01-16 E.11 (S)    2 E.09 (D) E.11 (S) E.11 (S) E.11 (S)
+#> 12 2020-01-21 E.12 (S)    2 E.12 (S) E.12 (S) E.12 (S) E.12 (S)
+#> 13 2020-01-22 E.13 (S)    2 E.13 (S) E.13 (S) E.13 (S) E.13 (S)
+#> 14 2020-01-23 E.14 (S)    2 E.14 (S) E.14 (S) E.14 (S) E.14 (S)
+#> 15 2020-01-24 E.15 (S)    2 E.15 (S) E.15 (S) E.15 (S) E.15 (S)
+#> 16 2020-01-25 E.16 (S)    2 E.16 (S) E.16 (S) E.16 (S) E.16 (S)
+#> 17 2020-01-26 E.17 (S)    2 E.17 (S) E.17 (S) E.17 (S) E.17 (S)
 ```
-
-There are variations of `episodes()` like `episodes_wf_splits()` for
-specific use cases such as more efficient handling of duplicate records.
 
 ## partitions()
 
-**Key features;**
+**Key features:**
 
-- link all records within a specific periods in time
+- **Link records within specified periods in time**
 
 ``` r
 dfr_3 <- dfr_2["date"]
 dfr_3$id.1 <- partitions(
   date = dfr_3$date, 
-  window = number_line(as.Date(c("2020-01-10", "2020-01-17")), 
-                       as.Date(c("2020-01-12", "2020-01-24")))
-  )
+  window = number_line(
+    as.Date(c("2020-01-10", "2020-01-17")), 
+    as.Date(c("2020-01-12", "2020-01-24"))))
 ```
 
-- link all records within a splits of an interval
+- **Link records within intervals across the `date` range provided**
 
 ``` r
 dfr_3$id.2 <- partitions(date = dfr_3$date, by = 3, separate = TRUE) 
 dfr_3$id.3 <- partitions(date = dfr_3$date, length.out = 3, separate = TRUE)
 dfr_3
-#>          date      id.1      id.2      id.3
-#> 1  2020-01-02 PN.01 (I) PN.18 (I) PN.18 (I)
-#> 2  2020-01-03 PN.02 (I) PN.18 (D) PN.18 (D)
-#> 3  2020-01-04 PN.03 (I) PN.18 (D) PN.18 (D)
-#> 4  2020-01-05 PN.04 (I) PN.19 (I) PN.18 (D)
-#> 5  2020-01-06 PN.05 (I) PN.19 (D) PN.18 (D)
-#> 6  2020-01-11 PN.06 (I) PN.21 (I) PN.18 (D)
-#> 7  2020-01-12 PN.07 (I) PN.21 (D) PN.18 (D)
-#> 8  2020-01-13 PN.08 (I) PN.21 (D) PN.18 (D)
-#> 9  2020-01-14 PN.09 (I) PN.22 (I) PN.19 (I)
-#> 10 2020-01-15 PN.10 (I) PN.22 (D) PN.19 (D)
-#> 11 2020-01-16 PN.11 (I) PN.22 (D) PN.19 (D)
-#> 12 2020-01-21 PN.12 (I) PN.24 (I) PN.19 (D)
-#> 13 2020-01-22 PN.13 (I) PN.24 (D) PN.19 (D)
-#> 14 2020-01-23 PN.14 (I) PN.25 (I) PN.19 (D)
-#> 15 2020-01-24 PN.15 (I) PN.25 (D) PN.19 (D)
-#> 16 2020-01-25 PN.16 (I) PN.25 (D) PN.19 (D)
-#> 17 2020-01-26 PN.17 (I) PN.25 (D) PN.19 (D)
+#>          date      id.1      id.2     id.3
+#> 1  2020-01-02 PN.01 (I) PN.01 (I) PN.1 (I)
+#> 2  2020-01-03 PN.02 (I) PN.01 (D) PN.1 (D)
+#> 3  2020-01-04 PN.03 (I) PN.01 (D) PN.1 (D)
+#> 4  2020-01-05 PN.04 (I) PN.04 (I) PN.1 (D)
+#> 5  2020-01-06 PN.05 (I) PN.04 (D) PN.1 (D)
+#> 6  2020-01-11 PN.06 (I) PN.06 (I) PN.1 (D)
+#> 7  2020-01-12 PN.06 (D) PN.06 (D) PN.1 (D)
+#> 8  2020-01-13 PN.08 (I) PN.06 (D) PN.1 (D)
+#> 9  2020-01-14 PN.09 (I) PN.09 (I) PN.9 (I)
+#> 10 2020-01-15 PN.10 (I) PN.09 (D) PN.9 (D)
+#> 11 2020-01-16 PN.11 (I) PN.09 (D) PN.9 (D)
+#> 12 2020-01-21 PN.06 (D) PN.12 (I) PN.9 (D)
+#> 13 2020-01-22 PN.06 (D) PN.12 (D) PN.9 (D)
+#> 14 2020-01-23 PN.06 (D) PN.14 (I) PN.9 (D)
+#> 15 2020-01-24 PN.06 (D) PN.14 (D) PN.9 (D)
+#> 16 2020-01-25 PN.16 (I) PN.14 (D) PN.9 (D)
+#> 17 2020-01-26 PN.17 (I) PN.14 (D) PN.9 (D)
 ```
+
+`links_wf_*` and `links_af_*`, and `episodes_wf_*` and `episodes_af_*`
+functions are included as variations of `links()` and \`episodes() for
+specific use cases such as probabilistic record linkage or achieveing
+lower run time or memory usage.
 
 Find out more!
 

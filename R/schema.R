@@ -424,6 +424,12 @@ schema.pane <- function(
   wnds <- do.call('rbind', lapply(wnds, as.data.frame))
   wnds$nl <- number_line(wnds$start, wnds$end)
 
+  is_dt <- any(class(wnds$start) %in% c("Date","POSIXct","POSIXt","POSIXlt"))
+  if(isTRUE(is_dt)){
+    wnds$start = as.numeric(as.POSIXct(wnds$start, tz = 'GMT'))
+    wnds$end = as.numeric(as.POSIXct(wnds$end, tz = 'GMT'))
+  }
+
   ylim <- par('usr')[3:4]
   for (i in 1:nrow(wnds)) {
     rect(
