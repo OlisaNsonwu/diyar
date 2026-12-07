@@ -341,7 +341,8 @@ sub_cri_1 <- sub_criteria(
   match_funcs = c(match_funx1, match_funx2))
 
 event_dt$ep10 <- episodes(
-  event_dt$date, case_length = 5, case_sub_criteria = sub_cri_1)
+  event_dt$date, case_length = 5, case_sub_criteria = sub_cri_1, 
+  group_stats = TRUE)
 
 schema(event_dt$ep10, seed = tmp.seed, show_labels = c("length_arrow"),
        custom_label = paste0(event_dt$attr_1, " in ", event_dt$attr_2))
@@ -360,7 +361,8 @@ sub_cri_2 <- sub_criteria(
         operator = "and", match_funcs = match_funx3, equal_funcs = diyar::true)
 
 event_dt$ep11 <- episodes(
-  event_dt$date, case_length = 5, case_sub_criteria = sub_cri_2)
+  event_dt$date, case_length = 5, case_sub_criteria = sub_cri_2, 
+  group_stats = TRUE)
 
 schema(event_dt$ep11, seed = tmp.seed, show_labels = c("length_arrow"),
        custom_label = paste0(event_dt$attr_1, " in ", event_dt$attr_2))
@@ -370,7 +372,8 @@ We can even combine both conditions into a nested condition.
 ```{r warning=FALSE, fig.width=7}
 combined_sub_cri <- sub_criteria(sub_cri_1, sub_cri_2, operator = "and")
 event_dt$ep12 <- episodes(
-  event_dt$date, case_length = 5, case_sub_criteria = combined_sub_cri)
+  event_dt$date, case_length = 5, case_sub_criteria = combined_sub_cri,
+  group_stats = TRUE)
 
 schema(event_dt$ep12, seed = tmp.seed, show_labels = c("length_arrow"),
        custom_label = paste0(event_dt$attr_1, " in ", event_dt$attr_2))

@@ -46,23 +46,24 @@ delink <- function(x, lgk, ...){
 #' @rdname delink
 #' @export
 delink.epid <- function(x, lgk, ...){
-  w_msg <- unlist(lapply(x@wind_id, function(y){
-    any(x@sn[lgk] %in% y)
-  }), use.names = FALSE)
+  w_msg <- FALSE
+  for(i in length(x@wind_id)){
+    if(!w_msg) w_msg <- any(x@sn[lgk] %in% x@wind_id[[i]])
+    x@wind_id[[i]][lgk] <- x@sn[lgk]
+  }
   if(isTRUE(w_msg)){
     warning("An index/reference record has been unlinked!", call. = FALSE)
   }
-  x@wind_id <- lapply(x@wind_id, function(y){
-    y[lgk] <- x@sn[lgk]
-    return(y)
-  })
+
   x@.Data[lgk] <- x@sn[lgk]
   x@case_nm[lgk] <- x@wind_nm[lgk] <- -1L
   x@dist_epid_index[lgk] <- x@dist_wind_index[lgk] <- 0L
   if(!is.null(x@epid_dataset)) x@epid_dataset[lgk] <- NA_character_
   if(!is.null(x@epid_total)) x@epid_total[lgk] <- 1L
   if(!is.null(x@epid_length)) x@epid_length[lgk] <- 0L
-  if(length(x@epid_interval) > 0) x@epid_interval[lgk] <- number_line(x@options$date[lgk], x@options$date[lgk])
+  if(length(x@options) > 0){
+    x@epid_interval[lgk] <- number_line(x@options$date[lgk], x@options$date[lgk])
+  }
   return(x)
 }
 
@@ -79,21 +80,23 @@ delink.pane <- function(x, lgk, ...) {
   if(!is.null(x@pane_dataset)) x@pane_dataset[lgk] <- NA_character_
   if(!is.null(x@pane_total)) x@pane_total[lgk] <- 1L
   if(!is.null(x@pane_length)) x@pane_length[lgk] <- 0L
-  if(length(x@pane_interval) > 0) x@pane_interval[lgk] <- number_line(x@options$date[lgk], x@options$date[lgk])
+  if(length(x@options) > 0){
+    x@pane_interval[lgk] <- number_line(x@options$date[lgk], x@options$date[lgk])
+  }
   return(x)
 }
 
 #' @rdname delink
 #' @export
 delink.pid <- function(x, lgk, ...){
-  w_msg <- any(x@sn[lgk] %in% x@link_id)
+  w_msg <- FALSE
+  for(i in length(x@link_id)){
+    if(!w_msg) w_msg <- any(x@sn[lgk] %in% x@link_id[[i]])
+    x@link_id[[i]][lgk] <- x@sn[lgk]
+  }
   if(isTRUE(w_msg)){
     warning("An index/reference record has been unlinked!", call. = FALSE)
   }
-  x@link_id <- lapply(x@link_id, function(y){
-    y[lgk] <- x@sn[lgk]
-    return(y)
-  })
   x@.Data[lgk] <- x@sn[lgk]
   x@pid_cri[lgk] <- 0L
   x@pid_total[lgk] <- 1L

@@ -242,9 +242,12 @@ episodes <- function(
   case_length <- if(!inherits(case_length, "list")) list(case_length) else case_length
   recurrence_length <- if(!inherits(recurrence_length, "list")) list(recurrence_length) else recurrence_length
 
-  options_lst = list(
-    date = date, strata = strata, case_length = case_length,
-    recurrence_length = recurrence_length, episode_unit = opt.epid_unit,from_last = from_last)
+  if(any('options' %in% tolower(group_stats) | isTRUE(group_stats))){
+    options_lst = list(
+      date = date, strata = strata, case_length = case_length,
+      recurrence_length = recurrence_length, episode_unit = opt.epid_unit,from_last = from_last)
+  }
+
   opt.epid_unit <- as.vector(opt.epid_unit)
 
   # Standardise inputs
@@ -445,7 +448,7 @@ episodes <- function(
   web$repo$group_stats <- group_stats
   if(inherits(web$repo$group_stats, "logical")){
     if(web$repo$group_stats){
-      web$repo$group_stats <- c("case_nm", "wind", "epid_interval")
+      web$repo$group_stats <- c("case_nm", "wind", "epid_interval", "options")
     }else{
       web$repo$group_stats <- c("case_nm", "wind")
     }
@@ -1592,11 +1595,12 @@ episodes <- function(
   web$epids <- make_episodes(
     y_pos = web$repo$epid,
     date =
-      if("epid_interval" %in% web$repo$group_stats) web$repo$date else NULL,
+      if(any(c("options", "epid_interval") %in% web$repo$group_stats)) web$repo$date else NULL,
     x_pos = web$repo$pr_sn, x_val = web$repo$sn,
     iteration = web$repo$iteration, wind_id = web$repo$wind_id,
-    options = options_lst, case_nm = web$repo$case_nm,
-    wind_nm = web$repo$wind_nm, from_last = web$repo$from_last,
+    options = if('options' %in% tolower(web$repo$group_stats)) options_lst else NULL,
+    case_nm = web$repo$case_nm, wind_nm = web$repo$wind_nm,
+    from_last = web$repo$from_last,
     episode_unit = names(episode_units)[opt.epid_unit],
     data_source = web$repo$data_source, data_links = opt.data_links)
 

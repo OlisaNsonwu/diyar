@@ -998,7 +998,7 @@ err_episodes_checks_0 <- function(date = 1, case_length = 1, episode_type = "fix
   if(err != FALSE) return(err)
   err <- err_spec_vals(reference_event, "reference_event", c("all_record", "first_record", "first_event", "last_record", "last_event",  TRUE, FALSE))
   if(err != FALSE) return(err)
-  err <- err_spec_vals(group_stats, "group_stats", c("case_nm", "wind", "epid_interval", TRUE, FALSE, NULL))
+  err <- err_spec_vals(group_stats, "group_stats", c("case_nm", "wind", "epid_interval", "options", TRUE, FALSE, NULL))
   if(err != FALSE) return(err)
   err <- err_overlap_methods_1(overlap_methods = case_overlap_methods, "case_overlap_methods")
   if(err != FALSE) return(err)
@@ -1287,7 +1287,6 @@ err_partitions_checks_0 <- function(
     custom_sort = custom_sort,
     data_source = data_source,
     data_links = data_links,
-    group_stats = group_stats,
     by = by,
     length.out = length.out,
     fill = fill,
@@ -1303,11 +1302,10 @@ err_partitions_checks_0 <- function(
     custom_sort = "atomic",
     data_source = "atomic",
     data_links = c("list", "character"),
-    group_stats = "logical",
     by = c("numeric", "integer", "NULL"),
     length.out = c("numeric", "integer", "NULL"),
     fill = "logical",
-    group_stats = "logical",
+    group_stats = c("logical", "character", 'NULL'),
     display = "character")
 
   err <- mapply(err_object_types_2,
@@ -1415,6 +1413,8 @@ err_partitions_checks_0 <- function(
   }
   if(err != FALSE) return(err)
   err <- err_spec_vals(display, "display", c("none", "progress", "stats"))
+  if(err != FALSE) return(err)
+  err <- err_spec_vals(group_stats, "group_stats", c("options", TRUE, FALSE, NULL))
   if(err != FALSE) return(err)
   return(FALSE)
 }

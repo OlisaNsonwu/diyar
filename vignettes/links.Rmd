@@ -19,13 +19,14 @@ knitr::opts_chunk$set(
 library(diyar)
 ```
 
-This vignette gives a brief introduction to the basics of record linkage as 
-implemented by `diyar`. Let's begin by reviewing `missing_staff_id` - a sample 
+This vignette provides a brief introduction to record linkage with `diyar`. 
+Let's begin by reviewing `missing_staff_id` - a sample 
 dataset containing incomplete staff information.
 
 ```{r warning = FALSE}
 data(missing_staff_id)
 missing_staff_id
+missing_staff_id$mis_var <- NA
 ```
 
 A unique identifier that distinguishes one entity (staff) from another is 
@@ -33,10 +34,10 @@ often unavailable or incomplete as is the case with `staff_id` in this example.
 `links()` can be used to create one. The identifier is created as an `S4` class
 (`pid`) with useful information about each group in its slots.
 
-The simplest implementation of `links()` is shown below where one attribute to
-`criteria` as a distinguishing characteristic for each entity.
-
-In the example below, we use `initials` and `hair_colour` as distinguishing characteristics. 
+# Linkage criteria (stages)
+The simplest implementation of `links()` is shown below where one attribute is
+passed `criteria` as a distinguishing characteristic for each entity. In `diyar`,
+this is referred to as a linkage criterion. 
 ```{r warning = FALSE}
 missing_staff_id$p1 <- links(criteria = missing_staff_id$initials)
 missing_staff_id$p2 <- links(criteria = missing_staff_id$hair_colour)
@@ -45,21 +46,181 @@ missing_staff_id[c("initials", "hair_colour", "p1", "p2")]
 
 Unsurprisingly, the uniqueness of identifiers `p1` and `p2` correspond 
 to the uniqueness of the `initials` and `hair_colour` respectively. 
-Both identifiers represent different outcomes - `p1` identifies records 3 and 4 as the same person, while `p2` has it as records 4 and 5.
+Both identifiers represent different linkage strategies and, in this case, 
+different outcomes - `p1` identifies records 3 and 4 as the same person, 
+while `p2` has it as records 4 and 5.
 
-To maximise coverage, `links()` can implement an ordered multistage deterministic approach to record linkage. For example, we can say that records with matching `initials` should be linked to each other first, then other records with a matching `hair_colour` should then be added to each group. This is referred to as group expansion.
+# Missing data
+`links()` handles records with missing values by excluding them from the 
+current stage of linkage and attempting to match them at the next stage. 
+By default, `diyar` only considers `NA` to be a missing value. However, this can
+be changed with the `missing_proxies` argument. 
+The example below shows how this is done and the impact it can have on results. 
 ```{r warning = FALSE}
-missing_staff_id$p3 <- links(
-  criteria = as.list(missing_staff_id[c("initials", "hair_colour")])
-  )
-missing_staff_id[c("initials", "hair_colour", "p1", "p2", "p3")]
+missing_staff_id$p3 <- links(criteria = missing_staff_id$mis_var)
+missing_staff_id$p4 <- links(
+  criteria = missing_staff_id$mis_var, missing_proxies = NULL)
+
+missing_staff_id[c("mis_var", "p3", "p4")]
 ```
 
-We see that `p3` now identifies records 3, 4 and 5 as the same person.
-The logic here is that since record 4 has the same `initial` as record 3 and also has the same `hair_colour` as record 5, all three are therefore linked as part of the same entity.
-Note that records 3 and 5 have only been linked due to their shared link with record 4. If record 4 is removed from this dataset, and the analysis repeated, records 3 and 5 will not be linked and therefore remain separate entities.
+# sub_criteria
+More complex match rules can be specified with `sub_criteria()`. It creates a 
+`sub_criteria` object that includes the attributes to be compared and functions
+for the comparisons. Any user-defined function can be used. However, it must meet the  
+requirements below:
 
-During group expansion the following rules are applied.
++    Must be able to compare the attributes.
++    Must have two arguments named `x` and `y`, where `y` is the value for one observation being compared against all other values (`x`).
++    Must return either `TRUE`, `FALSE` or `list(TRUE/FALSE, ...)`.    
+
+*Tip: If a list is returned, every additional object passed to `...` is exported from `links()`*
+
+Below is an example of a simple use case
+```{r warning = FALSE}
+# Link dated records within a fixed 2-day window of an earlier record
+dfr <- data.frame(date = 0:9 + as.Date('2010-01-01'))
+cmp_2day_grouper <- function(x, y){return(x - y <= 2)}
+dfr$p1 <- links(
+  criteria = 'place_holder', 
+  sub_criteria = list(
+    cr1 = sub_criteria(dfr$date, match_funcs = cmp_2day_grouper)))
+
+# Verifying the outcome with `episodes()`
+dfr$e1 <- episodes(
+  date = dfr$date, case_length = 2, group_stats = 'case_nm')
+dfr
+```
+
+Additionally, these rules can be combined or nested with `OR/AND` logic.
+
+## Combined rules
+
+The example below is equivalent to matching `initials OR hair_colour` in the 
+`missing_staff_id` dataset.
+```{r warning = FALSE}
+# Link records with matching (diyar::exact) the same `initials` OR `hair_colour`
+scri_1 <- sub_criteria(
+  missing_staff_id$initials, missing_staff_id$hair_colour, 
+  match_funcs = diyar::exact_match, operator = "or")
+scri_1
+
+missing_staff_id$p6 <- links(
+  criteria = "place_holder", sub_criteria = list(cr1 = scri_1),
+  recursive = TRUE)
+
+# Repeat the same linkage without treating `NA` values as missing values and 
+# therefore not excluding them from record linkage 
+missing_staff_id$p5 <- links(
+  criteria = "place_holder", missing_proxies = NULL,
+  sub_criteria = list(cr1 = scri_1), recursive = TRUE)
+ 
+missing_staff_id[c("initials", "hair_colour", "p1", "p2", "p5", "p6")]
+```
+
+`p5` and `p6` represent the different outcomes that can occur depending on
+how missing values are handled. In summary, missing values can  either be 
+excluded from matching by `links()` (default), or they can be included and 
+handled directly within `match_func`. For example, `exact_match()` assumes 
+only `NA` values are missing values and excludes them from matches.
+
+## Nested rules
+Match rules can be nested either as logical expressions within a `match_func`
+or as nested `sub_criteria` objects.
+
+**Tip: Attributes and comparison functions can be labelled in `sub_criteria()`**. 
+```{r warning = FALSE}
+# Nested `sub_criteria`
+scri_1.2 <- sub_criteria(
+  'hair_colour' = missing_staff_id$hair_colour, 
+  'branch_office'= missing_staff_id$branch_office, 
+  match_funcs = list('exact' = exact_match),  operator = "and")
+scri_2.1 <- sub_criteria(scri_1,  scri_1.2, operator = "and")
+scri_2.1
+
+# Nested `logic`
+cmp_nested_logic <- function(x, y){
+  m.branch_office <- exact_match(x$branch_office, y$branch_office)
+  m.initials <- exact_match(x$initials, y$initials)
+  m.hair_colour <- exact_match(x$hair_colour, y$hair_colour)
+  (m.hair_colour | m.initials) & (m.hair_colour & m.branch_office)
+}
+scri_2.2 <- sub_criteria(
+  attrs(hair_colour = missing_staff_id$hair_colour, 
+       branch_office = missing_staff_id$branch_office, 
+       initials = missing_staff_id$initials), 
+  match_funcs = list('cmp_nested_logic' = cmp_nested_logic), equal_funcs = false)
+scri_2.2
+
+# Both will lead to the same outcome
+missing_staff_id$p6 <- links(
+  criteria = "place_holder", sub_criteria = list(cr1 = scri_2.1), 
+  recursive = TRUE)
+
+missing_staff_id$p7 <- links(
+  criteria = "place_holder", sub_criteria = list(cr1 = scri_2.2), 
+  recursive = TRUE)
+
+missing_staff_id[c("initials", "hair_colour", "branch_office", "p6", "p7")]
+```
+
+There is no limit to the number of `sub_criteria` that can be specified 
+but each `sub_criteria` must be paired to a `criteria`. Any unpaired 
+`sub_criteria` will be ignored. 
+
+A `sub_criteria` provides considerable flexibility in how attributes are 
+compared but comes at the cost of additional processing time and memory usage. 
+How much so will depend on the nature of the specified `match_func`.
+
+# Multi-stage linkage
+`links()` can assess different match rules separate stages, then consolidate 
+the results into a single group identifier. This is controlled by the 
+`stepwise_method` argument. An example would be to link records with
+matching `initials` first, then add records with a matching `hair_colour` to the
+group. The options are described in more detail in `help(links)` but are 
+summarised below:
+
+  + `"expand_with_priority"` (default) - Record-groups gain new records as
+  new matches are found but previously formed groups do not get overwritten if 
+  there is a competing match with subsequently formed record-groups.
+  
+  + `"expand_without_priority"` - Same as `"expand_with_priority"` except that 
+  competing matches are linked together therefore, previously formed groups can
+  be reassigned to another group due to a match at a subsequent stage.
+
+  + `"exclude_previous_matches"` - Record-groups created in one stage are excluded 
+  from subsequent stages.
+
+  + `"shrink_to_last_match"` - Only record-groups created in one stage are 
+  considered at the next stage. Therefore, record-groups lose records at 
+  subsequent stages as the combined match criteria becomes increasingly restrictive.
+
+The example below shows how each approach can lead to a different outcome.
+```{r warning = FALSE}
+dfr <- data.frame(
+  attr1 = c(1,1,1,2,2,2,3,3,NA,NA),
+  attr2 = c(NA,1,1,1,NA,3,3,3,3,3))
+
+dfr$p1 <- links(
+  criteria = list(dfr$attr1, dfr$attr2), 
+  stepwise_method = 'expand_with_priority')
+
+dfr$p2 <- links(
+  criteria = list(dfr$attr1, dfr$attr2), 
+  stepwise_method = 'expand_without_priority')
+
+dfr$p3 <- links(
+  criteria = list(dfr$attr1, dfr$attr2), 
+  stepwise_method = 'exclude_previous_matches')
+
+dfr$p4 <- links(
+  criteria = list(dfr$attr1, dfr$attr2), 
+  stepwise_method = 'shrink_to_last_match')
+
+dfr
+```
+
+For record-group expansion the following rules are applied.
 
 1.  Records with unique or missing values for one attribute (or stage) will not be linked. Instead another attempt to match them will be made at the next stage.
 2.  Records linked at one stage will remain linked even if their attributes at the next stage are different i.e. matches at earlier stages have priority.
@@ -68,147 +229,102 @@ During group expansion the following rules are applied.
       + assign the record to a preferred group using the `tie_sort` argument.
       + assign the record to the group first encountered in the dataset
 
-At each stage, additional match criteria can be specified.
-This is done through a `sub_criteria` object. 
-This is an `S3` class containing attributes to be compared and functions for the comparisons. 
-A `sub_criteria` object is used for evaluated, fuzzy and/or nested matches.
+# Probabilistic record linkage
+`links()` and `sub_criteria()` allow for very flexible record-linkage strategies.
+As a result, their implementation can be customised to meet a variety of use cases.
+A good example is `links_wf_probabilistic()`, which is a wrapper around `links()` 
+and a particular implementation of `sub_criteria()` to achieve probabilistic 
+record linkage based on the Fellegi and Sunter (1969) model for deciding if two 
+records belong to the same entity. 
 
-For example, we can compare `hair_colour` and `branch_office` without any order (priority) to them.
-This is the equivalent of saying matching hair color `OR/AND` branch office.
+In summary, a specific `match_func` (`prob_link()`) calculate a linkage 
+score for each record-pair based on record specific `m_probabilities` 
+and `u_probabilities` - the probabilities of a true and false match respectively.
+Record pairs with linkage scores within the range defined by `score_threshold` 
+are considered matches, while those outside the range are considered non-matches.
+Helper functions like `threshold_criteria()`, `prob_score_range()` and
+`make_pids_from_weights()` are included to assist with its use. 
+
+Below we see the same analysis as above but as a probabilistic record linkage.
 ```{r warning = FALSE}
-scri_1 <- sub_criteria(
-  missing_staff_id$hair_colour, 
-  missing_staff_id$branch_office, 
-  operator = "or"
-  )
-scri_2 <- sub_criteria(
-  missing_staff_id$hair_colour, 
-  missing_staff_id$branch_office, 
-  operator = "and"
-  )
-missing_staff_id$p4 <- links(
-  criteria = "place_holder", 
-  sub_criteria = list(cr1 = scri_1), 
-  recursive = TRUE
-  )
-missing_staff_id$p5 <- links(
-  criteria = "place_holder", 
-  sub_criteria = list(cr1 = scri_2), 
-  recursive = TRUE
-  )
-missing_staff_id[c("hair_colour", "branch_office", "p4", "p5")]
-```
-There is no limit to the number of `sub_criteria` that can be specified but each `sub_criteria` must be paired to a `criteria`.
-Any unpaired `sub_criteria` will be ignored.
+criteria_1 <- as.list(patient_records[c("forename", "middlename", "dateofbirth")])
+block_attr <- patient_records$surname
 
-As mentioned, a `sub_criteria` can be nested. 
-For example, `scri_3` below is the equivalent of saying (`scri_1`; matching hair colour `OR` branch office) `AND` (matching initials `OR` branch office).
-```{r warning = FALSE}
-scri_3 <- sub_criteria(
-  scri_1, 
-  sub_criteria(
-    missing_staff_id$initials, 
-    missing_staff_id$branch_office,
-    operator = "or"),
-  operator = "and"
-  )
-missing_staff_id$p6 <- links(
-  criteria = "place_holder", 
-  sub_criteria = list(cr1 = scri_3), 
-  recursive = TRUE
-  )
-missing_staff_id[c("hair_colour", "branch_office", "p4", "p5", "p6")]
-```
+# Non-probabilistic comparison of forename, middlename and date of birth
+pd1a <- links_af_probabilistic(
+ attribute = criteria_1, cmp_func = exact_match,
+ probabilistic = FALSE, blocking_attribute = block_attr,
+ attr_threshold = threshold_criteria(absolute_score = 2))
 
-Evaluated matches can be implemented with user-defined functions.
-The only requirement for this is that they:
+# The same threshold expressed relative to the rage of
+# attainable scores for the dataset
+pd1b <- links_af_probabilistic(
+ attribute = criteria_1, cmp_func = exact_match,
+ probabilistic = FALSE, blocking_attribute = block_attr,
+ attr_threshold = threshold_criteria(relative_to_dataset = 2/3))
 
-+    Must be able to compare the attributes.
-+    Must have two arguments named `x` and `y`, where `y` is the value for one observation being compared against the value of all other observations - `x`.
-+    Must return either `TRUE` or `FALSE`.
+cmp_age_diff <- function(x, y){
+ diff <- abs(as.numeric(x) - as.numeric(y))
+ wgt <-  diff %in% 0:(365 * 10) & !is.na(diff)
+ wgt
+}
 
-For example, there are variations of the same `hair_colour` and `branch_office` values in `missing_staff_id`.
-A quick look and we see that using the last word of each value will improve the linkage result.
-We can create and pass a function to the `sub_criteria` object that will make this comparison. After doing this below (`p7`), we see that record 6 has now been linked with records 1 and 7, which was not the case earlier.
+# Attainable probabilistic linkage scores when m-probability is 0.95
+prob_scores <- prob_score_range(
+ attribute = criteria_1, m_probability = 0.95, u_probability = NULL)
+pd1c <- links_af_probabilistic(
+ attribute = criteria_1, cmp_func = c(exact_match, exact_match, cmp_age_diff),
+ probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+ score_threshold = threshold_criteria(absolute_score = prob_scores$mid_score))
 
-```{r warning = FALSE}
-# A function to extract the last word in a string
-last_word_wf <- function(x) tolower(gsub("^.* ", "", x))
-# A logical test using `last_word_wf`.
-last_word_cmp <- function(x, y) last_word_wf(x) == last_word_wf(y)
+# An example of a combined (`OR`) threshold
+pd1d <- links_af_probabilistic(
+ attribute = criteria_1, cmp_func = c(exact_match, exact_match, cmp_age_diff),
+ probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+ score_threshold = threshold_criteria(
+   absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+   operator = 'or'))
 
-scri_4 <- sub_criteria(
-  missing_staff_id$hair_colour, 
-  missing_staff_id$branch_office,
-  match_funcs = c(last_word_cmp, last_word_cmp),
-  operator = "or"
-  )
-missing_staff_id$p7 <- links(
-  criteria = "place_holder", 
-  sub_criteria = list(cr1 = scri_4), 
-  recursive = TRUE
-  )
-missing_staff_id[c("hair_colour", "branch_office", "p4", "p5", "p6", "p7")]
-```
+# Equivalent with `links_wf_probabilistic`
+pd1e <- links_wf_probabilistic(
+ attribute = criteria_1, cmp_func = c(exact_match, exact_match, cmp_age_diff),
+ probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+ score_threshold = threshold_criteria(
+   absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+   operator = 'or'), check_duplicates = TRUE, recursive = TRUE)
 
-A `sub_criteria` can provide a lot of flexibly in terms of how attributes are compared however, it comes at the cost of processing time. This is because `links()` is an iterative function, comparing batches of record-pairs in iterations. 
-This generally leads to a lower maximum memory usage but longer run times needed to analyse the multiple batches. There are three modes of a `batched` analysis with `links()` - `"yes"`, `"semi"` and `"no"`. These help manage the maximum memory usage or maximum number of iterations expended to complete the analyses. 
+# New `pid` objects reconstructed from a custom subset of record pairs
+pd1f <- links_wf_probabilistic(
+ attribute = criteria_1, cmp_func = c(exact_match, exact_match, cmp_age_diff),
+ probabilistic = TRUE, blocking_attribute = block_attr, m_probability = 0.95,
+ score_threshold = threshold_criteria(
+   absolute_score = prob_scores$mid_score, relative_to_pair = .8,
+   operator = 'or'), check_duplicates = TRUE, recursive = TRUE,
+ return_weights = TRUE)
 
-For instance, below is a match criteria for a rolling match of records within three days of each other. With `print()`, we can see the record-pair batches compared at each iteration.
-```{r warning = FALSE}
-dfr <- data.frame(x = 1:5)
-roll_window_funx <- function(x, y){
-  match <- abs(x - y) <= 2
-  print(data.frame(y, x, match))
-  cat("\n")
-  return(match)
-  }
-roll_window_scri <- sub_criteria(
-  dfr$x,
-  match_funcs = roll_window_funx
-  )
+head(pd1f$pid_weights, 5)
+
+# Only the first record pair
+pd1g <- make_pids_from_weights(
+ pd1f$pid_weights[1,], dataset_n = length(pd1f$pid))
+
+# OR use a different threshold
+new_threshold <-
+ prob_score_range(criteria_1, relative_threshold = .9)$relative_score
+
+pd1h <- make_pids_from_weights(
+ pd1f$pid_weights[pd1f$pid_weights$prb.weight >= new_threshold,],
+ dataset_n = length(pd1f$pid))
+
+# Fewer matches because only one record pair is selected
+table(pd1g@pid_total > 1)
+# More matches because more record pairs are selected
+table(pd1h@pid_total > 1)
 ```
 
-With the `"yes"` option, the linkage takes 5 iterations (run time) but only creates 5 record-pairs (max memory usage) are compared at each iteration. 
-```{r warning = FALSE}
-dfr$b.p1 <- links(
-  criteria = "place_holder",
-  sub_criteria = list(cr1 = roll_window_scri),
-  batched = "yes",
-  recursive = TRUE
-  )
-```
-
-Conversely, the `"no"` option completes the linkage in 1 iteration but creates 15 record-pairs in that single iteration. 
-```{r warning = FALSE}
-dfr$b.p2 <- links(
-  criteria = "place_holder",
-  sub_criteria = list(cr1 = roll_window_scri),
-  batched = "no"
-  )
-```
-
-The `"semi"` option is a balance between the `"yes"` and `"no"` options. The number of record-pairs increases as matches are identified. This generally leads to a lower maximum memory usage compared to the `"no"` option and fewer number of iterations compared to the `"yes"` options.
-```{r warning = FALSE}
-dfr$b.p3 <- links(
-  criteria = "place_holder",
-  sub_criteria = list(cr1 = roll_window_scri),
-  batched = "semi",
-  recursive = TRUE
-  )
-dfr
-```
-
-There are variations of `links()` such as `links_wf_probabilistic()`, `links_af_probabilistic()` and `links_wf_episodes()` for specific use cases such as probabilistic record linkage and grouping temporal events.
-
-The implementation of probabilistic record linkage is based on Fellegi and Sunter (1969) model for deciding if two records belong to the same entity. In summary, `m_probabilities` and `u_probabilities`, which are the probabilities of a true and false match respectively are used to calculate a final match score for each record-pair. Records below or above a certain `score_threshold` are considered matches or non-matches respectively. See `help(links_wf_probabilistic)` for a more detailed explanation of the method. Below we see the same analysis as above but as a probabilistic record linkage.
-```{r warning = FALSE}
-missing_staff_id$p9 <- links_wf_probabilistic(
-  attribute = list(missing_staff_id$hair_colour, 
-                   missing_staff_id$branch_office), 
-  cmp_func = c(last_word_cmp, last_word_cmp), 
-  probabilistic = TRUE
-  )
-missing_staff_id[c("hair_colour", "branch_office", "p7", "p9")]
-```
+`links_af_probabilistic()` is included as an alternative to 
+`links_wf_probabilistic()`, which is based on an optimized record-pair generator
+(`make_pairs()`). It reduces run time but still comes with a relatively higher 
+memory usage compared to `links_wf_probabilistic()`.
+See `help(links_wf_probabilistic)` for further details.
 

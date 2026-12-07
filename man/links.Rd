@@ -37,7 +37,8 @@ links_af_dt(
   display = "none",
   group_stats = FALSE,
   tie_sort = NULL,
-  stepwise_method = "expand_with_priority"
+  stepwise_method = "expand_with_priority",
+  missing_proxies = NA
 )
 
 links_af_modular(
@@ -49,7 +50,8 @@ links_af_modular(
   display = "none",
   group_stats = FALSE,
   tie_sort = NULL,
-  stepwise_method = "expand_with_priority"
+  stepwise_method = "expand_with_priority",
+  missing_proxies = NA
 )
 }
 \arguments{
@@ -57,7 +59,7 @@ links_af_modular(
 
 \item{sub_criteria}{\code{[list|\link{sub_criteria}]}. Nested match criteria. This must be paired to a stage of the linkage process (\code{criteria}). See \code{\link{sub_criteria}}}
 
-\item{sn}{\code{[integer]}. Unique record ID}
+\item{sn}{\code{[integer]}. Unique record ID.}
 
 \item{strata}{\code{[atomic]}. Subsets of the dataset. Record-groups are created separately within each \code{strata}. See \code{Details}.}
 
@@ -101,7 +103,7 @@ Assign records to unique groups based on an ordered set of match criteria.
 }
 \details{
 Linkage stages are processed in order. Match at each stage create record-groups.
-\link{stepwise_method} handles how record-groups in one stage are handled in subsequent stage:
+\code{stepwise_method} handles how record-groups in one stage are handled in subsequent stage:
 \itemize{
 \item \code{"expand_with_priority"} (default) - Record-groups created in one stage have priority over those created at subsequent stages. Record-group can gain additional records at subsequent stages, but only from previously unmatched records. Once a record has been assigned to a group, it will not reassigned by a match at a subsequent stage.
 \item \code{"expand_without_priority"} - Record-groups created in one stage can be updated by those created at subsequent stages. Record-group can gain additional records at subsequent stages from both previously matched and unmatched records. Once a record has been assigned to a group, it can be reassigned to another due to a match at a subsequent stage.
@@ -200,6 +202,6 @@ head(dfr)
 
 }
 \seealso{
-\code{\link{links_af_probabilistic}}; \code{\link{episodes}};
+\code{\link{links_af_probabilistic}};  \code{\link{episodes}};
 \code{\link{predefined_tests}}; \code{\link{sub_criteria}}
 }

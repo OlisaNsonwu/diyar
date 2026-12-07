@@ -3,7 +3,7 @@
 #'
 #' @description Assign records to unique groups based on an ordered set of match criteria.
 #'
-#' @param sn \code{[integer]}. Unique record ID
+#' @param sn \code{[integer]}. Unique record ID.
 #' @param strata \code{[atomic]}. Subsets of the dataset. Record-groups are created separately within each \code{strata}. See \code{Details}.
 #' @param criteria \code{[list|atomic]}. Ordered list of attributes to be compared. Each element of the list is a stage in the linkage process. See \code{Details}.
 #' @param sub_criteria \code{[list|\link{sub_criteria}]}. Nested match criteria. This must be paired to a stage of the linkage process (\code{criteria}). See \code{\link{sub_criteria}}
@@ -26,12 +26,12 @@
 #' @param missing_proxies \code{[atomic]} Values to be treated as missing data.
 #' @return \code{\link[=pid-class]{pid}}; \code{list}
 #'
-#' @seealso \code{\link{links_af_probabilistic}}; \code{\link{episodes}};
+#' @seealso \code{\link{links_af_probabilistic}};  \code{\link{episodes}};
 #' \code{\link{predefined_tests}}; \code{\link{sub_criteria}}
 #'
 #' @details
 #' Linkage stages are processed in order. Match at each stage create record-groups.
-#' \link{stepwise_method} handles how record-groups in one stage are handled in subsequent stage:
+#' \code{stepwise_method} handles how record-groups in one stage are handled in subsequent stage:
 #' \itemize{
 #' \item \code{"expand_with_priority"} (default) - Record-groups created in one stage have priority over those created at subsequent stages. Record-group can gain additional records at subsequent stages, but only from previously unmatched records. Once a record has been assigned to a group, it will not reassigned by a match at a subsequent stage.
 #' \item \code{"expand_without_priority"} - Record-groups created in one stage can be updated by those created at subsequent stages. Record-group can gain additional records at subsequent stages from both previously matched and unmatched records. Once a record has been assigned to a group, it can be reassigned to another due to a match at a subsequent stage.
@@ -131,25 +131,12 @@
 #' @aliases links
 #' @export
 links <- function(
-    criteria,
-    sub_criteria = NULL,
-    sn = NULL,
-    strata = NULL,
-    data_source = NULL,
-    data_links = "ANY",
-    display = "none",
-    group_stats = 'link',
-    expand = TRUE,
-    shrink = FALSE,
-    recursive = "none",
-    check_duplicates = FALSE,
-    tie_sort = NULL,
-    batched = "yes",
-    repeats_allowed = FALSE,
-    permutations_allowed = FALSE,
-    ignore_same_source = FALSE,
-    stepwise_method = 'expand_with_priority',
-    missing_proxies = NA){
+    criteria, sub_criteria = NULL, sn = NULL, strata = NULL, data_source = NULL,
+    data_links = "ANY", display = "none", group_stats = 'link', expand = TRUE,
+    shrink = FALSE, recursive = "none", check_duplicates = FALSE,
+    tie_sort = NULL, batched = "yes", repeats_allowed = FALSE,
+    permutations_allowed = FALSE, ignore_same_source = FALSE,
+    stepwise_method = 'expand_with_priority', missing_proxies = NA){
   tm_a <- Sys.time()
   #
   web <- list(repo = list(
@@ -372,7 +359,7 @@ links <- function(
       !(!duplicated(web$repo$cri_level[web$ite.tmp$inc_lgk], fromLast = TRUE) &
           !duplicated(web$repo$cri_level[web$ite.tmp$inc_lgk], fromLast = FALSE))
 
-    web$repo$cri_level <- list(current = web$repo$cri_level)
+    web$repo$cri_level <- list(current = combi(web$repo$cri_level))
     if(!is.null(web$repo$strata)) {
       web$repo$cri_level[["strata"]] <- web$repo$strata
     }
@@ -684,13 +671,13 @@ links <- function(
       web$repo$iteration[web$ite.tmp$tgt_indx][
         web$repo$tag[web$ite.tmp$tgt_indx] == 2 &
           (web$repo$iteration[web$ite.tmp$tgt_indx] == 0 |
-          stepwise_method == 'shrink_to_last_match')
+             stepwise_method == 'shrink_to_last_match')
       ] <- web$ite
 
       web$repo$pid_cri[web$ite.tmp$tgt_indx][
         web$repo$tag[web$ite.tmp$tgt_indx] == 2 &
           (web$repo$pid_cri[web$ite.tmp$tgt_indx] == web$mxp_cri |
-          stepwise_method == 'shrink_to_last_match')
+             stepwise_method == 'shrink_to_last_match')
       ] <- web$i
 
       web$repo$cri.linked[web$ite.tmp$tgt_indx] <- TRUE
@@ -746,12 +733,16 @@ links <- function(
     ta <- Sys.time()
     # Unlink pids with a single record for another attempt in the next stage
     # web$tgt_indx <- web$ite.tmp$cri_inc_indx[!web$repo$sys.linked[web$ite.tmp$cri_inc_indx]]
-    web$tgt_indx <- web$rec.pairs$cu_pos[web$rec.pairs$w.hits]
+    web$tgt_indx <-
+      web$ite.tmp$cri_inc_indx[web$ite.tmp$cri_inc_indx %in%
+                                 c(web$rec.pairs$cu_pos[web$rec.pairs$w.hits],
+                                   web$rec.pairs$tr_pos[web$rec.pairs$w.hits])]
     web$ite.tmp$lgk <- (
       !duplicated(web$repo$pid[web$tgt_indx], fromLast = FALSE) &
         !duplicated(web$repo$pid[web$tgt_indx], fromLast = TRUE) &
         !web$repo$pid[web$tgt_indx] %in% web$repo$pid[web$repo$pr_sn[!web$repo$pr_sn %in% web$tgt_indx]]
     )
+
     web$repo$sys.linked[web$tgt_indx][
       !web$repo$pid[web$tgt_indx] %in% web$repo$pid[web$tgt_indx[web$ite.tmp$lgk]]
     ] <- TRUE
@@ -870,7 +861,7 @@ links <- function(
 links_af_dt <- function(
     criteria, sn = NULL, strata = NULL, data_source = NULL, data_links = "ANY",
     display = "none", group_stats = FALSE, tie_sort = NULL,
-    stepwise_method = 'expand_with_priority'){
+    stepwise_method = 'expand_with_priority', missing_proxies = NA){
 
   if(is.atomic(criteria)){
     criteria <- list(criteria)
@@ -894,12 +885,11 @@ links_af_dt <- function(
       csort_var <- NULL
     }
     data.table::setorderv(repo, c(paste0('X',i), 'stg', csort_var, 'row_sn'), na.last = TRUE)
-    # repo[, tmp.cri := get(paste0('X',i))]
     repo[, c("tmp.cri", "bkp_pid") := .(tmp.cri = get(paste0('X',i)), bkp_pid = pid)]
     if(!missing_wf.null(strata)){
       repo[, tmp.cri := combi(strata, tmp.cri)]
     }
-    repo[, include := !is.na(tmp.cri)]
+    repo[, include := !tmp.cri %in% missing_proxies]
     if(stepwise_method == 'shrink_to_last_match' & i > 1){
       repo[include == TRUE, include := stg == (i-1)]
       repo[include == TRUE, c("tmp.cri", "bkp_pid", "pid") := .(tmp.cri = combi(tmp.cri, pid), bkp_pid = pid, pid = row_sn)]
@@ -918,7 +908,6 @@ links_af_dt <- function(
     if(stepwise_method == 'shrink_to_last_match'){
       repo[update == FALSE, pid := bkp_pid]
     }
-    # repo[include == TRUE & tot > 1 & stg == open.record, c("pid", "stg") := .(pid = tmp_id, stg = i)]
   }
   data.table::setorderv(repo, 'row_sn', na.last = TRUE)
   if(stepwise_method == 'shrink_to_last_match'){
@@ -951,7 +940,7 @@ links_af_dt <- function(
 links_af_modular <- function(
     criteria, sn = NULL, strata = NULL, data_source = NULL, data_links = "ANY",
     display = "none", group_stats = FALSE, tie_sort = NULL,
-    stepwise_method = 'expand_with_priority'){
+    stepwise_method = 'expand_with_priority', missing_proxies = NA){
 
   if(!inherits(criteria, 'list')){
     criteria <- list(criteria)
@@ -962,7 +951,7 @@ links_af_modular <- function(
   }
 
   for(i in seq_len(length(criteria))){
-    unk <- is.na(criteria[[i]]) | is.na(strata)
+    unk <- criteria[[i]] %in% missing_proxies | strata %in% missing_proxies
     criteria[[i]] <- combi(criteria[[i]], strata)
     criteria[[i]][unk] <- -seq_len(length(unk[unk]))
   }

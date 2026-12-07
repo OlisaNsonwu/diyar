@@ -22,8 +22,9 @@
   thresholds in `links_af_probabilistic()` and
   `links_wf_probabilistic()`.
 - `missing_values` - New argument in `links()`,
-  `links_af_probabilistic()`, `links_wf_probabilistic()` and
-  `prob_link`. Sets which values are considered missing data.
+  `links_af_probabilistic()`, `links_wf_probabilistic()`, `prob_link()`,
+  `links_af_dt()` and `links_af_modular()`. Sets which values are
+  considered missing data.
 - `relative_threshold` - New argument in `prob_score_range()`. Give a
   relative probabilistic linkage score based on attainable scores for
   the dataset.

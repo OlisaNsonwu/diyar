@@ -133,12 +133,13 @@ make_episodes <- function(
     }
 
     lgk <- which(epids@epid_total != 1)
+
     epids@epid_interval <- date
     epids@epid_interval@start <- as.numeric(epids@epid_interval@start)
     epids@epid_interval[lgk] <- group_stats(
       strata = epids@.Data[lgk],
       start_date = epids@epid_interval@start[lgk],
-      end_date = right_point(epids@epid_interval)[lgk]
+      end_date = right_point(epids@epid_interval[lgk])
     )
 
     if(!missing_wf.null(from_last)){
@@ -270,6 +271,7 @@ make_pids <- function(
 #' @rdname make_s4_ids
 #' @param wgt \code{[data.frame]}. Pid weights created by
 #' \code{\link{links_wf_probabilistic}} and \code{\link{links_af_probabilistic}}.
+#' @export
 make_pids_from_weights <- function(wgt, dataset_n){
   wgt <- wgt[c("sn_x", "sn_y")]
   group_id <- make_ids(wgt$sn_x, wgt$sn_y, dataset_n)

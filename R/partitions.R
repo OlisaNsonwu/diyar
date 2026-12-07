@@ -85,8 +85,20 @@ partitions <- function(
 
   if(errs != FALSE) stop(errs, call. = FALSE)
 
-  options_lst = list(
-    date = as.number_line(date), strata = strata, separate = separate)
+  if(inherits(group_stats, "logical")){
+    if(any(group_stats)){
+      group_stats <- c("options")
+    }else{
+      group_stats <- ''
+    }
+  }
+
+  # `date`
+  int <- as.number_line(date)
+  if('options' %in% tolower(group_stats)){
+    options_lst = list(
+      date = int, strata = strata, separate = separate)
+  }
 
   dl_lst <- unlist(data_links, use.names = FALSE)
   # Standardise inputs
@@ -98,9 +110,7 @@ partitions <- function(
     names(data_links) <- rep("l", length(data_links))
   }
   names(data_links) <- ifelse(names(data_links) == "", "l", names(data_links))
-  # `date`
-  int <- as.number_line(date)
-  int@id <- seq_len(length(int))
+
   # `strata`
   if(length(strata) == 1) {
     cri <- rep(1L, length(int))
@@ -147,9 +157,9 @@ partitions <- function(
       x <- range(c(x@start, right_point(x)))
       x <- number_line(x[1], x[2])
       if(is.null(by)){
-        seq(x, length.out = length.out, precision = precision)
+        seq(x, length.out = length.out, precision = precision, fill = fill)
       }else{
-        seq(x, by = by, precision = precision)
+        seq(x, by = by, precision = precision, fill = fill)
       }
     })
 
@@ -175,7 +185,6 @@ partitions <- function(
 
   rp$source <- c(rp$source, rep(TRUE, length(rp$dts) - length(rp$source)))
 
-  debugonce(make_pairs_batched_wf_source)
   rec.pairs <- make_pairs_batched(
     strata = rp$cri, x = rp$dts, index_record = rp$source,
     data_source = rp$source, ignore_same_source = TRUE, include_repeat = FALSE,
@@ -206,7 +215,7 @@ partitions <- function(
   }
 
   # Implement `windows_total`
-  dst <- rle(sort(repo$cri[!duplicated(repo$pane)]))
+  dst <- rle(sort(repo$cri[!duplicated(combi(repo$pane, repo$window_matched))]))
   phits <- dst$lengths[match(cri, dst$values)]
   lgk <- !(phits >= as.numeric(windows_total@start) &
              phits <= as.numeric(right_point(windows_total))) | is.na(repo$pane)
@@ -224,7 +233,11 @@ partitions <- function(
 
   panes <- make_episodes(
     y_pos = repo$pane,
-    date = if(group_stats) int else NULL,
+    date = if('options' %in% tolower(group_stats)){
+      int
+    }else{
+      NULL
+    },
     x_pos = repo$pr_sn,
     data_source = data_source,
     data_links = data_links)
@@ -237,7 +250,8 @@ partitions <- function(
   panes <- new(
     "pane", .Data = panes@.Data, dist_pane_index = panes@dist_epid_index,
     window_matched = repo$window_matched, sn = panes@sn, case_nm = repo$case_nm,
-    pane_total = panes@epid_total,options = options_lst)
+    pane_total = panes@epid_total,
+    options = if('options' %in% tolower(group_stats)) options_lst else NULL)
   indx <- which(!duplicated(panes@.Data))
   panes@window_list <- splits_windows[match(repo$cri[indx], names(splits_windows))]
   names(panes@window_list) <- panes@.Data[indx]

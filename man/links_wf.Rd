@@ -179,7 +179,7 @@ head(pd1f$pid_weights, 10)
 pd1g <- make_pids_from_weights(
   pd1f$pid_weights[1,], dataset_n = length(pd1f$pid))
 
-# OR an different threshold
+# OR use a different threshold
 new_threshold <-
   prob_score_range(criteria_1, relative_threshold = .9)$relative_score
 pd1h <- make_pids_from_weights(

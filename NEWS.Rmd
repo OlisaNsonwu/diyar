@@ -24,7 +24,7 @@ using `data.table`. Reduced memory usage.
 + `subset_repeats()` and `split_repeats()` New function. 
 Use to reframe attributes in a `sub_criteria` object.
 + `threshold_criteria()` - New function for specifying linkage score thresholds in `links_af_probabilistic()` and `links_wf_probabilistic()`.
-+ `missing_values` - New argument in `links()`, `links_af_probabilistic()`, `links_wf_probabilistic()` and `prob_link`. Sets which values are considered missing data.
++ `missing_values` - New argument in `links()`, `links_af_probabilistic()`, `links_wf_probabilistic()`, `prob_link()`, `links_af_dt()` and `links_af_modular()`. Sets which values are considered missing data.
 + `relative_threshold` - New argument in `prob_score_range()`. Give a relative probabilistic linkage score based on attainable scores for the dataset.
 
 ## Changes
