@@ -6,20 +6,19 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Introduction to record linkage with diyar • diyar</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
+<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
 <script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
 <!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
 <script src="../pkgdown.js"></script><meta property="og:title" content="Introduction to record linkage with diyar">
-<meta property="og:description" content="diyar">
 <!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
 <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]-->
 </head>
 <body data-spy="scroll" data-target="#toc">
-    
+
 
     <div class="container template-article">
       <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
@@ -33,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">diyar</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.5.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.6.0</span>
       </span>
     </div>
 
@@ -45,7 +44,7 @@
 <li class="dropdown">
   <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
     Articles
-     
+
     <span class="caret"></span>
   </a>
   <ul class="dropdown-menu" role="menu">
@@ -71,7 +70,7 @@
 <li>
   <a href="https://github.com/OlisaNsonwu/diyar/" class="external-link">
     <span class="fab fa-github fa-lg"></span>
-     
+
   </a>
 </li>
       </ul>
@@ -82,14 +81,14 @@
 </div>
 <!--/.navbar -->
 
-      
+
 
       </header><div class="row">
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>Introduction to record linkage with diyar</h1>
             
-            <h4 data-toc-skip class="date">12 November 2023</h4>
+            <h4 data-toc-skip class="date">09 December 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OlisaNsonwu/diyar/blob/HEAD/vignettes/links.Rmd" class="external-link"><code>vignettes/links.Rmd</code></a></small>
       <div class="hidden name"><code>links.Rmd</code></div>
@@ -98,12 +97,10 @@
 
     
     
-<p>Consolidating information from multiple sources is often the first
-step in these investigations. This vignette gives a brief introduction
-to the basics of record linkage as implemented by
-<code>diyar</code>.</p>
-<p>Let’s begin by reviewing <code>missing_staff_id</code> - a sample
-dataset containing incomplete staff information.</p>
+<p>This vignette provides a brief introduction to record linkage with
+<code>diyar</code>. Let’s begin by reviewing
+<code>missing_staff_id</code> - a sample dataset containing incomplete
+staff information.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">missing_staff_id</span><span class="op">)</span></span>
 <span><span class="va">missing_staff_id</span></span>
@@ -114,18 +111,21 @@ dataset containing incomplete staff information.</p>
 <span><span class="co">#&gt; 4    4       NA  30     X.P.       Green              &lt;NA&gt;        B        1</span></span>
 <span><span class="co">#&gt; 5    5       NA  30     &lt;NA&gt;       Green            France        A        1</span></span>
 <span><span class="co">#&gt; 6    6        2  30     G.D.  Dark brown             Ghana        A        1</span></span>
-<span><span class="co">#&gt; 7    7        2  30     G.D.       Brown Republic of Ghana        B        2</span></span></code></pre></div>
+<span><span class="co">#&gt; 7    7        2  30     G.D.       Brown Republic of Ghana        B        2</span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">mis_var</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span></code></pre></div>
 <p>A unique identifier that distinguishes one entity (staff) from
 another is often unavailable or incomplete as is the case with
 <code>staff_id</code> in this example. <code><a href="../reference/links.html">links()</a></code> can be used
 to create one. The identifier is created as an <code>S4</code> class
 (<code>pid</code>) with useful information about each group in its
 slots.</p>
-<p>The simplest strategy would be to select one attribute as a
-distinguishing characteristic for each entity. This is the simple
-deterministic approach to record linkage.</p>
-<p>In the example below, we use <code>initials</code> and
-<code>hair_colour</code> as distinguishing characteristics.</p>
+<div class="section level2">
+<h2 id="linkage-criteria-stages">Linkage criteria (stages)<a class="anchor" aria-label="anchor" href="#linkage-criteria-stages"></a>
+</h2>
+<p>The simplest implementation of <code><a href="../reference/links.html">links()</a></code> is shown below
+where one attribute is passed <code>criteria</code> as a distinguishing
+characteristic for each entity. In <code>diyar</code>, this is referred
+to as a linkage criterion.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span>criteria <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">initials</span><span class="op">)</span></span>
 <span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span>criteria <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span><span class="op">)</span></span>
@@ -141,37 +141,255 @@ deterministic approach to record linkage.</p>
 <p>Unsurprisingly, the uniqueness of identifiers <code>p1</code> and
 <code>p2</code> correspond to the uniqueness of the
 <code>initials</code> and <code>hair_colour</code> respectively. Both
-identifiers represent different outcomes - <code>p1</code> identifies
-records 3 and 4 as the same person, while <code>p2</code> has it as
-records 4 and 5.</p>
-<p>To maximise coverage, <code><a href="../reference/links.html">links()</a></code> can implement an ordered
-multistage deterministic approach to record linkage. For example, we can
-say that records with matching <code>initials</code> should be linked to
-each other first, then other records with a matching
-<code>hair_colour</code> should then be added to each group. This is
-referred to as group expansion.</p>
+identifiers represent different linkage strategies and, in this case,
+different outcomes - <code>p1</code> identifies records 3 and 4 as the
+same person, while <code>p2</code> has it as records 4 and 5.</p>
+</div>
+<div class="section level2">
+<h2 id="missing-data">Missing data<a class="anchor" aria-label="anchor" href="#missing-data"></a>
+</h2>
+<p><code><a href="../reference/links.html">links()</a></code> handles records with missing values by excluding
+them from the current stage of linkage and attempting to match them at
+the next stage. By default, <code>diyar</code> only considers
+<code>NA</code> to be a missing value. However, this can be changed with
+the <code>missing_proxies</code> argument. The example below shows how
+this is done and the impact it can have on results.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"initials"</span>, <span class="st">"hair_colour"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"initials"</span>, <span class="st">"hair_colour"</span>, <span class="st">"p1"</span>, <span class="st">"p2"</span>, <span class="st">"p3"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   initials hair_colour            p1            p2            p3</span></span>
-<span><span class="co">#&gt; 1     G.D.       Brown P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2     B.G.        Teal P.2 (No hits) P.2 (No hits) P.2 (No hits)</span></span>
-<span><span class="co">#&gt; 3     X.P.        &lt;NA&gt; P.3 (CRI 001) P.3 (No hits) P.3 (CRI 001)</span></span>
-<span><span class="co">#&gt; 4     X.P.       Green P.3 (CRI 001) P.4 (CRI 001) P.3 (CRI 001)</span></span>
-<span><span class="co">#&gt; 5     &lt;NA&gt;       Green P.5 (No hits) P.4 (CRI 001) P.3 (CRI 003)</span></span>
-<span><span class="co">#&gt; 6     G.D.  Dark brown P.1 (CRI 001) P.6 (No hits) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 7     G.D.       Brown P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
-<p>We see that <code>p3</code> now identifies records 3, 4 and 5 as the
-same person. The logic here is that since record 4 has the same
-<code>initial</code> as record 3 and also has the same
-<code>hair_colour</code> as record 5, all three are therefore linked as
-part of the same entity. Note that records 3 and 5 have only been linked
-due to their shared link with record 4. If record 4 is removed from this
-dataset, and the analysis repeated, records 3 and 5 will not be linked
-and therefore remain separate entities.</p>
-<p>During group expansion the following rules are applied.</p>
+<code class="sourceCode R"><span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span>criteria <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">mis_var</span><span class="op">)</span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p4</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">mis_var</span>, missing_proxies <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mis_var"</span>, <span class="st">"p3"</span>, <span class="st">"p4"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   mis_var            p3            p4</span></span>
+<span><span class="co">#&gt; 1      NA P.1 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 2      NA P.2 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 3      NA P.3 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 4      NA P.4 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 5      NA P.5 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 6      NA P.6 (No hits) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 7      NA P.7 (No hits) P.1 (CRI 001)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="sub_criteria">sub_criteria<a class="anchor" aria-label="anchor" href="#sub_criteria"></a>
+</h2>
+<p>More complex match rules can be specified with
+<code><a href="../reference/sub_criteria.html">sub_criteria()</a></code>. It creates a <code>sub_criteria</code>
+object that includes the attributes to be compared and functions for the
+comparisons. Any user-defined function can be used. However, it must
+meet the<br>
+requirements below:</p>
+<ul>
+<li>Must be able to compare the attributes.</li>
+<li>Must have two arguments named <code>x</code> and <code>y</code>,
+where <code>y</code> is the value for one observation being compared
+against all other values (<code>x</code>).</li>
+<li>Must return either <code>TRUE</code>, <code>FALSE</code> or
+<code>list(TRUE/FALSE, ...)</code>.</li>
+</ul>
+<p><em>Tip: If a list is returned, every additional object passed to
+<code>...</code> is exported from <code><a href="../reference/links.html">links()</a></code></em></p>
+<p>Below is an example of a simple use case</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Link dated records within a fixed 2-day window of an earlier record</span></span>
+<span><span class="va">dfr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">9</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">'2010-01-01'</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cmp_2day_grouper</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span><span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="va">y</span> <span class="op">&lt;=</span> <span class="fl">2</span><span class="op">)</span><span class="op">}</span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="st">'place_holder'</span>, </span>
+<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    cr1 <span class="op">=</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span><span class="va">dfr</span><span class="op">$</span><span class="va">date</span>, match_funcs <span class="op">=</span> <span class="va">cmp_2day_grouper</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Verifying the outcome with `episodes()`</span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">e1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/episodes.html">episodes</a></span><span class="op">(</span></span>
+<span>  date <span class="op">=</span> <span class="va">dfr</span><span class="op">$</span><span class="va">date</span>, case_length <span class="op">=</span> <span class="fl">2</span>, group_stats <span class="op">=</span> <span class="st">'case_nm'</span><span class="op">)</span></span>
+<span><span class="va">dfr</span></span>
+<span><span class="co">#&gt;          date             p1       e1</span></span>
+<span><span class="co">#&gt; 1  2010-01-01 P.01 (CRI 001) E.01 (C)</span></span>
+<span><span class="co">#&gt; 2  2010-01-02 P.01 (CRI 001) E.01 (D)</span></span>
+<span><span class="co">#&gt; 3  2010-01-03 P.01 (CRI 001) E.01 (D)</span></span>
+<span><span class="co">#&gt; 4  2010-01-04 P.04 (CRI 001) E.04 (C)</span></span>
+<span><span class="co">#&gt; 5  2010-01-05 P.04 (CRI 001) E.04 (D)</span></span>
+<span><span class="co">#&gt; 6  2010-01-06 P.04 (CRI 001) E.04 (D)</span></span>
+<span><span class="co">#&gt; 7  2010-01-07 P.07 (CRI 001) E.07 (C)</span></span>
+<span><span class="co">#&gt; 8  2010-01-08 P.07 (CRI 001) E.07 (D)</span></span>
+<span><span class="co">#&gt; 9  2010-01-09 P.07 (CRI 001) E.07 (D)</span></span>
+<span><span class="co">#&gt; 10 2010-01-10 P.10 (Skipped) E.10 (C)</span></span></code></pre></div>
+<p>Additionally, these rules can be combined or nested with
+<code>OR/AND</code> logic.</p>
+<div class="section level3">
+<h3 id="combined-rules">Combined rules<a class="anchor" aria-label="anchor" href="#combined-rules"></a>
+</h3>
+<p>The example below is equivalent to matching
+<code>initials OR hair_colour</code> in the
+<code>missing_staff_id</code> dataset.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Link records with matching (diyar::exact) the same `initials` OR `hair_colour`</span></span>
+<span><span class="va">scri_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
+<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">initials</span>, <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
+<span>  match_funcs <span class="op">=</span> <span class="fu">diyar</span><span class="fu">::</span><span class="va"><a href="../reference/predefined_tests.html">exact_match</a></span>, operator <span class="op">=</span> <span class="st">"or"</span><span class="op">)</span></span>
+<span><span class="va">scri_1</span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt; match_func(G.D.,B.G.,X.P. ...) OR match_func(Brown,Teal,NA ...)</span></span>
+<span><span class="co">#&gt; }</span></span>
+<span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p6</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_1</span><span class="op">)</span>,</span>
+<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Repeat the same linkage without treating `NA` values as missing values and </span></span>
+<span><span class="co"># therefore not excluding them from record linkage </span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p5</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, missing_proxies <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_1</span><span class="op">)</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span> </span>
+<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"initials"</span>, <span class="st">"hair_colour"</span>, <span class="st">"p1"</span>, <span class="st">"p2"</span>, <span class="st">"p5"</span>, <span class="st">"p6"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   initials hair_colour            p1            p2            p5            p6</span></span>
+<span><span class="co">#&gt; 1     G.D.       Brown P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 2     B.G.        Teal P.2 (No hits) P.2 (No hits) P.2 (No hits) P.2 (No hits)</span></span>
+<span><span class="co">#&gt; 3     X.P.        &lt;NA&gt; P.3 (CRI 001) P.3 (No hits) P.3 (CRI 001) P.3 (No hits)</span></span>
+<span><span class="co">#&gt; 4     X.P.       Green P.3 (CRI 001) P.4 (CRI 001) P.3 (CRI 001) P.4 (No hits)</span></span>
+<span><span class="co">#&gt; 5     &lt;NA&gt;       Green P.5 (No hits) P.4 (CRI 001) P.3 (CRI 001) P.5 (No hits)</span></span>
+<span><span class="co">#&gt; 6     G.D.  Dark brown P.1 (CRI 001) P.6 (No hits) P.1 (CRI 001) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 7     G.D.       Brown P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
+<p><code>p5</code> and <code>p6</code> represent the different outcomes
+that can occur depending on how missing values are handled. In summary,
+missing values can either be excluded from matching by
+<code><a href="../reference/links.html">links()</a></code> (default), or they can be included and handled
+directly within <code>match_func</code>. For example,
+<code><a href="../reference/predefined_tests.html">exact_match()</a></code> assumes only <code>NA</code> values are
+missing values and excludes them from matches.</p>
+</div>
+<div class="section level3">
+<h3 id="nested-rules">Nested rules<a class="anchor" aria-label="anchor" href="#nested-rules"></a>
+</h3>
+<p>Match rules can be nested either as logical expressions within a
+<code>match_func</code> or as nested <code>sub_criteria</code>
+objects.</p>
+<p><strong>Tip: Attributes and comparison functions can be labelled in
+<code><a href="../reference/sub_criteria.html">sub_criteria()</a></code></strong>.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Nested `sub_criteria`</span></span>
+<span><span class="va">scri_1.2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
+<span>  <span class="st">'hair_colour'</span> <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
+<span>  <span class="st">'branch_office'</span><span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>, </span>
+<span>  match_funcs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">'exact'</span> <span class="op">=</span> <span class="va">exact_match</span><span class="op">)</span>,  operator <span class="op">=</span> <span class="st">"and"</span><span class="op">)</span></span>
+<span><span class="va">scri_2.1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span><span class="va">scri_1</span>,  <span class="va">scri_1.2</span>, operator <span class="op">=</span> <span class="st">"and"</span><span class="op">)</span></span>
+<span><span class="va">scri_2.1</span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt;   {</span></span>
+<span><span class="co">#&gt;   match_func(G.D.,B.G.,X.P. ...) OR match_func(Brown,Teal,NA ...)</span></span>
+<span><span class="co">#&gt;   } AND </span></span>
+<span><span class="co">#&gt;   {</span></span>
+<span><span class="co">#&gt;   exact(hair_colour) AND exact(branch_office)</span></span>
+<span><span class="co">#&gt;   }</span></span>
+<span><span class="co">#&gt; }</span></span>
+<span></span>
+<span><span class="co"># Nested `logic`</span></span>
+<span><span class="va">cmp_nested_logic</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span></span>
+<span>  <span class="va">m.branch_office</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predefined_tests.html">exact_match</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">branch_office</span>, <span class="va">y</span><span class="op">$</span><span class="va">branch_office</span><span class="op">)</span></span>
+<span>  <span class="va">m.initials</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predefined_tests.html">exact_match</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">initials</span>, <span class="va">y</span><span class="op">$</span><span class="va">initials</span><span class="op">)</span></span>
+<span>  <span class="va">m.hair_colour</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predefined_tests.html">exact_match</a></span><span class="op">(</span><span class="va">x</span><span class="op">$</span><span class="va">hair_colour</span>, <span class="va">y</span><span class="op">$</span><span class="va">hair_colour</span><span class="op">)</span></span>
+<span>  <span class="op">(</span><span class="va">m.hair_colour</span> <span class="op">|</span> <span class="va">m.initials</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">m.hair_colour</span> <span class="op">&amp;</span> <span class="va">m.branch_office</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">scri_2.2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/sub_criteria.html">attrs</a></span><span class="op">(</span>hair_colour <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
+<span>       branch_office <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>, </span>
+<span>       initials <span class="op">=</span> <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">initials</span><span class="op">)</span>, </span>
+<span>  match_funcs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">'cmp_nested_logic'</span> <span class="op">=</span> <span class="va">cmp_nested_logic</span><span class="op">)</span>, equal_funcs <span class="op">=</span> <span class="va">false</span><span class="op">)</span></span>
+<span><span class="va">scri_2.2</span></span>
+<span><span class="co">#&gt; {</span></span>
+<span><span class="co">#&gt; cmp_nested_logic(d_attribute; `hair_colour`, `branch_office` ...)</span></span>
+<span><span class="co">#&gt; }</span></span>
+<span></span>
+<span><span class="co"># Both will lead to the same outcome</span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p6</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_2.1</span><span class="op">)</span>, </span>
+<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p7</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_2.2</span><span class="op">)</span>, </span>
+<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"initials"</span>, <span class="st">"hair_colour"</span>, <span class="st">"branch_office"</span>, <span class="st">"p6"</span>, <span class="st">"p7"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   initials hair_colour     branch_office            p6            p7</span></span>
+<span><span class="co">#&gt; 1     G.D.       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span>
+<span><span class="co">#&gt; 2     B.G.        Teal            France P.2 (No hits) P.2 (No hits)</span></span>
+<span><span class="co">#&gt; 3     X.P.        &lt;NA&gt;              &lt;NA&gt; P.3 (No hits) P.3 (No hits)</span></span>
+<span><span class="co">#&gt; 4     X.P.       Green              &lt;NA&gt; P.4 (No hits) P.4 (No hits)</span></span>
+<span><span class="co">#&gt; 5     &lt;NA&gt;       Green            France P.5 (No hits) P.5 (No hits)</span></span>
+<span><span class="co">#&gt; 6     G.D.  Dark brown             Ghana P.6 (No hits) P.6 (No hits)</span></span>
+<span><span class="co">#&gt; 7     G.D.       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
+<p>There is no limit to the number of <code>sub_criteria</code> that can
+be specified but each <code>sub_criteria</code> must be paired to a
+<code>criteria</code>. Any unpaired <code>sub_criteria</code> will be
+ignored.</p>
+<p>A <code>sub_criteria</code> provides considerable flexibility in how
+attributes are compared but comes at the cost of additional processing
+time and memory usage. How much so will depend on the nature of the
+specified <code>match_func</code>.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="multi-stage-linkage">Multi-stage linkage<a class="anchor" aria-label="anchor" href="#multi-stage-linkage"></a>
+</h2>
+<p><code><a href="../reference/links.html">links()</a></code> can assess different match rules separate
+stages, then consolidate the results into a single group identifier.
+This is controlled by the <code>stepwise_method</code> argument. An
+example would be to link records with matching <code>initials</code>
+first, then add records with a matching <code>hair_colour</code> to the
+group. The options are described in more detail in
+<code><a href="../reference/links.html">help(links)</a></code> but are summarised below:</p>
+<ul>
+<li><p><code>"expand_with_priority"</code> (default) - Record-groups
+gain new records as new matches are found but previously formed groups
+do not get overwritten if there is a competing match with subsequently
+formed record-groups.</p></li>
+<li><p><code>"expand_without_priority"</code> - Same as
+<code>"expand_with_priority"</code> except that competing matches are
+linked together therefore, previously formed groups can be reassigned to
+another group due to a match at a subsequent stage.</p></li>
+<li><p><code>"exclude_previous_matches"</code> - Record-groups created
+in one stage are excluded from subsequent stages.</p></li>
+<li><p><code>"shrink_to_last_match"</code> - Only record-groups created
+in one stage are considered at the next stage. Therefore, record-groups
+lose records at subsequent stages as the combined match criteria becomes
+increasingly restrictive.</p></li>
+</ul>
+<p>The example below shows how each approach can lead to a different
+outcome.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dfr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  attr1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">1</span>,<span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">2</span>,<span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">3</span>,<span class="cn">NA</span>,<span class="cn">NA</span><span class="op">)</span>,</span>
+<span>  attr2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>,<span class="fl">1</span>,<span class="fl">1</span>,<span class="fl">1</span>,<span class="cn">NA</span>,<span class="fl">3</span>,<span class="fl">3</span>,<span class="fl">3</span>,<span class="fl">3</span>,<span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">dfr</span><span class="op">$</span><span class="va">attr1</span>, <span class="va">dfr</span><span class="op">$</span><span class="va">attr2</span><span class="op">)</span>, </span>
+<span>  stepwise_method <span class="op">=</span> <span class="st">'expand_with_priority'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">dfr</span><span class="op">$</span><span class="va">attr1</span>, <span class="va">dfr</span><span class="op">$</span><span class="va">attr2</span><span class="op">)</span>, </span>
+<span>  stepwise_method <span class="op">=</span> <span class="st">'expand_without_priority'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">dfr</span><span class="op">$</span><span class="va">attr1</span>, <span class="va">dfr</span><span class="op">$</span><span class="va">attr2</span><span class="op">)</span>, </span>
+<span>  stepwise_method <span class="op">=</span> <span class="st">'exclude_previous_matches'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dfr</span><span class="op">$</span><span class="va">p4</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
+<span>  criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">dfr</span><span class="op">$</span><span class="va">attr1</span>, <span class="va">dfr</span><span class="op">$</span><span class="va">attr2</span><span class="op">)</span>, </span>
+<span>  stepwise_method <span class="op">=</span> <span class="st">'shrink_to_last_match'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dfr</span></span>
+<span><span class="co">#&gt;    attr1 attr2            p1            p2            p3             p4</span></span>
+<span><span class="co">#&gt; 1      1    NA P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001) P.01 (No hits)</span></span>
+<span><span class="co">#&gt; 2      1     1 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001) P.02 (CRI 002)</span></span>
+<span><span class="co">#&gt; 3      1     1 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001) P.02 (CRI 002)</span></span>
+<span><span class="co">#&gt; 4      2     1 P.4 (CRI 001) P.1 (CRI 001) P.4 (CRI 001) P.04 (CRI 001)</span></span>
+<span><span class="co">#&gt; 5      2    NA P.4 (CRI 001) P.7 (CRI 001) P.4 (CRI 001) P.04 (CRI 001)</span></span>
+<span><span class="co">#&gt; 6      2     3 P.4 (CRI 001) P.7 (CRI 001) P.4 (CRI 001) P.04 (CRI 001)</span></span>
+<span><span class="co">#&gt; 7      3     3 P.7 (CRI 001) P.7 (CRI 001) P.7 (CRI 001) P.07 (CRI 002)</span></span>
+<span><span class="co">#&gt; 8      3     3 P.7 (CRI 001) P.7 (CRI 001) P.7 (CRI 001) P.07 (CRI 002)</span></span>
+<span><span class="co">#&gt; 9     NA     3 P.4 (CRI 002) P.7 (CRI 002) P.9 (CRI 002) P.09 (No hits)</span></span>
+<span><span class="co">#&gt; 10    NA     3 P.4 (CRI 002) P.7 (CRI 002) P.9 (CRI 002) P.10 (No hits)</span></span></code></pre></div>
+<p>For record-group expansion the following rules are applied.</p>
 <ol style="list-style-type: decimal">
 <li>Records with unique or missing values for one attribute (or stage)
 will not be linked. Instead another attempt to match them will be made
@@ -190,300 +408,129 @@ stage</li>
 </ul>
 </li>
 </ol>
-<p>At each stage, additional match criteria can be specified. This is
-done through a <code>sub_criteria</code> object. This is an
-<code>S3</code> class containing attributes to be compared and functions
-for the comparisons. A <code>sub_criteria</code> object is used for
-evaluated, fuzzy and/or nested matches.</p>
-<p>For example, we can compare <code>hair_colour</code> and
-<code>branch_office</code> without any order (priority) to them. This is
-the equivalent of saying matching hair color <code>OR/AND</code> branch
-office.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">scri_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>, </span>
-<span>  operator <span class="op">=</span> <span class="st">"or"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">scri_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>, </span>
-<span>  operator <span class="op">=</span> <span class="st">"and"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p4</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, </span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_1</span><span class="op">)</span>, </span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p5</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, </span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_2</span><span class="op">)</span>, </span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hair_colour"</span>, <span class="st">"branch_office"</span>, <span class="st">"p4"</span>, <span class="st">"p5"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   hair_colour     branch_office            p4            p5</span></span>
-<span><span class="co">#&gt; 1       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2        Teal            France P.2 (CRI 001) P.2 (No hits)</span></span>
-<span><span class="co">#&gt; 3        &lt;NA&gt;              &lt;NA&gt; P.3 (No hits) P.3 (No hits)</span></span>
-<span><span class="co">#&gt; 4       Green              &lt;NA&gt; P.4 (No hits) P.4 (No hits)</span></span>
-<span><span class="co">#&gt; 5       Green            France P.2 (CRI 001) P.5 (No hits)</span></span>
-<span><span class="co">#&gt; 6  Dark brown             Ghana P.6 (No hits) P.6 (No hits)</span></span>
-<span><span class="co">#&gt; 7       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
-<p>There is no limit to the number of <code>sub_criteria</code> that can
-be specified but each <code>sub_criteria</code> must be paired to a
-<code>criteria</code>. Any unpaired <code>sub_criteria</code> will be
-ignored.</p>
-<p>As mentioned, a <code>sub_criteria</code> can be nested. For example,
-<code>scri_3</code> below is the equivalent of saying
-(<code>scri_1</code>; matching hair colour <code>OR</code> branch
-office) <code>AND</code> (matching initials <code>OR</code> branch
-office).</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">scri_3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>  <span class="va">scri_1</span>, </span>
-<span>  <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>    <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">initials</span>, </span>
-<span>    <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>,</span>
-<span>    operator <span class="op">=</span> <span class="st">"or"</span><span class="op">)</span>,</span>
-<span>  operator <span class="op">=</span> <span class="st">"and"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p6</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, </span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_3</span><span class="op">)</span>, </span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hair_colour"</span>, <span class="st">"branch_office"</span>, <span class="st">"p4"</span>, <span class="st">"p5"</span>, <span class="st">"p6"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   hair_colour     branch_office            p4            p5            p6</span></span>
-<span><span class="co">#&gt; 1       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2        Teal            France P.2 (CRI 001) P.2 (No hits) P.2 (No hits)</span></span>
-<span><span class="co">#&gt; 3        &lt;NA&gt;              &lt;NA&gt; P.3 (No hits) P.3 (No hits) P.3 (No hits)</span></span>
-<span><span class="co">#&gt; 4       Green              &lt;NA&gt; P.4 (No hits) P.4 (No hits) P.4 (No hits)</span></span>
-<span><span class="co">#&gt; 5       Green            France P.2 (CRI 001) P.5 (No hits) P.5 (No hits)</span></span>
-<span><span class="co">#&gt; 6  Dark brown             Ghana P.6 (No hits) P.6 (No hits) P.6 (No hits)</span></span>
-<span><span class="co">#&gt; 7       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
-<p>Evaluated matches can be implemented with user-defined functions. The
-only requirement for this is that they:</p>
-<ul>
-<li>Must be able to compare the attributes.</li>
-<li>Must have two arguments named <code>x</code> and <code>y</code>,
-where <code>y</code> is the value for one observation being compared
-against the value of all other observations - <code>x</code>.</li>
-<li>Must return either <code>TRUE</code> or <code>FALSE</code>.</li>
-</ul>
-<p>For example, there are variations of the same
-<code>hair_colour</code> and <code>branch_office</code> values in
-<code>missing_staff_id</code>. A quick look and we see that using the
-last word of each value will improve the linkage result. We can create
-and pass a function to the <code>sub_criteria</code> object that will
-make this comparison. After doing this below (<code>p7</code>), we see
-that record 6 has now been linked with records 1 and 7, which was not
-the case earlier.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># A function to extract the last word in a string</span></span>
-<span><span class="va">last_word_wf</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">gsub</a></span><span class="op">(</span><span class="st">"^.* "</span>, <span class="st">""</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># A logical test using `last_word_wf`.</span></span>
-<span><span class="va">last_word_cmp</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span> <span class="fu">last_word_wf</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">==</span> <span class="fu">last_word_wf</span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">scri_4</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
-<span>  <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span>,</span>
-<span>  match_funcs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">last_word_cmp</span>, <span class="va">last_word_cmp</span><span class="op">)</span>,</span>
-<span>  operator <span class="op">=</span> <span class="st">"or"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p7</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>, </span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">scri_4</span><span class="op">)</span>, </span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hair_colour"</span>, <span class="st">"branch_office"</span>, <span class="st">"p4"</span>, <span class="st">"p5"</span>, <span class="st">"p6"</span>, <span class="st">"p7"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   hair_colour     branch_office            p4            p5            p6</span></span>
-<span><span class="co">#&gt; 1       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2        Teal            France P.2 (CRI 001) P.2 (No hits) P.2 (No hits)</span></span>
-<span><span class="co">#&gt; 3        &lt;NA&gt;              &lt;NA&gt; P.3 (No hits) P.3 (No hits) P.3 (No hits)</span></span>
-<span><span class="co">#&gt; 4       Green              &lt;NA&gt; P.4 (No hits) P.4 (No hits) P.4 (No hits)</span></span>
-<span><span class="co">#&gt; 5       Green            France P.2 (CRI 001) P.5 (No hits) P.5 (No hits)</span></span>
-<span><span class="co">#&gt; 6  Dark brown             Ghana P.6 (No hits) P.6 (No hits) P.6 (No hits)</span></span>
-<span><span class="co">#&gt; 7       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt;              p7</span></span>
-<span><span class="co">#&gt; 1 P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2 P.2 (CRI 001)</span></span>
-<span><span class="co">#&gt; 3 P.3 (No hits)</span></span>
-<span><span class="co">#&gt; 4 P.4 (No hits)</span></span>
-<span><span class="co">#&gt; 5 P.2 (CRI 001)</span></span>
-<span><span class="co">#&gt; 6 P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 7 P.1 (CRI 001)</span></span></code></pre></div>
-<p>A <code>sub_criteria</code> can provide a lot of flexibly in terms of
-how attributes are compared however, it comes at the cost of processing
-time. This is because <code><a href="../reference/links.html">links()</a></code> is an iterative function,
-comparing batches of record-pairs in iterations. This generally leads to
-a lower maximum memory usage but longer run times needed to analyse the
-multiple batches. There are three modes of a <code>batched</code>
-analysis with <code><a href="../reference/links.html">links()</a></code> - <code>"yes"</code>,
-<code>"semi"</code> and <code>"no"</code>. These help manage the maximum
-memory usage or maximum number of iterations expended to complete the
-analyses.</p>
-<p>For instance, below is a match criteria for a rolling match of
-records within three days of each other. With <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, we
-can see the record-pair batches compared at each iteration.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dfr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="va">roll_window_funx</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">match</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="va">y</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="fl">2</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">x</span>, <span class="va">match</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\n"</span><span class="op">)</span></span>
-<span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">match</span><span class="op">)</span></span>
-<span>  <span class="op">}</span></span>
-<span><span class="va">roll_window_scri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sub_criteria.html">sub_criteria</a></span><span class="op">(</span></span>
-<span>  <span class="va">dfr</span><span class="op">$</span><span class="va">x</span>,</span>
-<span>  match_funcs <span class="op">=</span> <span class="va">roll_window_funx</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<p>With the <code>"yes"</code> option, the linkage takes 5 iterations
-(run time) but only creates 5 record-pairs (max memory usage) are
-compared at each iteration.</p>
+</div>
+<div class="section level2">
+<h2 id="probabilistic-record-linkage">Probabilistic record linkage<a class="anchor" aria-label="anchor" href="#probabilistic-record-linkage"></a>
+</h2>
+<p><code><a href="../reference/links.html">links()</a></code> and <code><a href="../reference/sub_criteria.html">sub_criteria()</a></code> allow for very
+flexible record-linkage strategies. As a result, their implementation
+can be customised to meet a variety of use cases. A good example is
+<code><a href="../reference/links_wf.html">links_wf_probabilistic()</a></code>, which is a wrapper around
+<code><a href="../reference/links.html">links()</a></code> and a particular implementation of
+<code><a href="../reference/sub_criteria.html">sub_criteria()</a></code> to achieve probabilistic record linkage
+based on the Fellegi and Sunter (1969) model for deciding if two records
+belong to the same entity.</p>
+<p>In summary, a specific <code>match_func</code>
+(<code><a href="../reference/predefined_tests.html">prob_link()</a></code>) calculate a linkage score for each
+record-pair based on record specific <code>m_probabilities</code> and
+<code>u_probabilities</code> - the probabilities of a true and false
+match respectively. Record pairs with linkage scores within the range
+defined by <code>score_threshold</code> are considered matches, while
+those outside the range are considered non-matches. Helper functions
+like <code><a href="../reference/threshold_criteria.html">threshold_criteria()</a></code>, <code><a href="../reference/links_wf.html">prob_score_range()</a></code>
+and <code><a href="../reference/make_s4_ids.html">make_pids_from_weights()</a></code> are included to assist with
+its use.</p>
+<p>Below we see the same analysis as above but as a probabilistic record
+linkage.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dfr</span><span class="op">$</span><span class="va">b.p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>,</span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">roll_window_scri</span><span class="op">)</span>,</span>
-<span>  batched <span class="op">=</span> <span class="st">"yes"</span>,</span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 1 1  TRUE</span></span>
-<span><span class="co">#&gt; 2 1 2  TRUE</span></span>
-<span><span class="co">#&gt; 3 1 3  TRUE</span></span>
-<span><span class="co">#&gt; 4 1 4 FALSE</span></span>
-<span><span class="co">#&gt; 5 1 5 FALSE</span></span>
+<code class="sourceCode R"><span><span class="va">criteria_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">patient_records</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"forename"</span>, <span class="st">"middlename"</span>, <span class="st">"dateofbirth"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">block_attr</span> <span class="op">&lt;-</span> <span class="va">patient_records</span><span class="op">$</span><span class="va">surname</span></span>
+<span></span>
+<span><span class="co"># Non-probabilistic comparison of forename, middlename and date of birth</span></span>
+<span><span class="va">pd1a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_af_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="va">exact_match</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">FALSE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>,</span>
+<span> attr_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span>absolute_score <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># The same threshold expressed relative to the rage of</span></span>
+<span><span class="co"># attainable scores for the dataset</span></span>
+<span><span class="va">pd1b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_af_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="va">exact_match</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">FALSE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>,</span>
+<span> attr_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span>relative_to_dataset <span class="op">=</span> <span class="fl">2</span><span class="op">/</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cmp_age_diff</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">{</span></span>
+<span> <span class="va">diff</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="va">wgt</span> <span class="op">&lt;-</span>  <span class="va">diff</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fl">0</span><span class="op">:</span><span class="op">(</span><span class="fl">365</span> <span class="op">*</span> <span class="fl">10</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">diff</span><span class="op">)</span></span>
+<span> <span class="va">wgt</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Attainable probabilistic linkage scores when m-probability is 0.95</span></span>
+<span><span class="va">prob_scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">prob_score_range</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, m_probability <span class="op">=</span> <span class="fl">0.95</span>, u_probability <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span><span class="va">pd1c</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_af_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">exact_match</span>, <span class="va">exact_match</span>, <span class="va">cmp_age_diff</span><span class="op">)</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">TRUE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>, m_probability <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span> score_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span>absolute_score <span class="op">=</span> <span class="va">prob_scores</span><span class="op">$</span><span class="va">mid_score</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># An example of a combined (`OR`) threshold</span></span>
+<span><span class="va">pd1d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_af_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">exact_match</span>, <span class="va">exact_match</span>, <span class="va">cmp_age_diff</span><span class="op">)</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">TRUE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>, m_probability <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span> score_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span></span>
+<span>   absolute_score <span class="op">=</span> <span class="va">prob_scores</span><span class="op">$</span><span class="va">mid_score</span>, relative_to_pair <span class="op">=</span> <span class="fl">.8</span>,</span>
+<span>   operator <span class="op">=</span> <span class="st">'or'</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Equivalent with `links_wf_probabilistic`</span></span>
+<span><span class="va">pd1e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_wf_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">exact_match</span>, <span class="va">exact_match</span>, <span class="va">cmp_age_diff</span><span class="op">)</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">TRUE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>, m_probability <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span> score_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span></span>
+<span>   absolute_score <span class="op">=</span> <span class="va">prob_scores</span><span class="op">$</span><span class="va">mid_score</span>, relative_to_pair <span class="op">=</span> <span class="fl">.8</span>,</span>
+<span>   operator <span class="op">=</span> <span class="st">'or'</span><span class="op">)</span>, check_duplicates <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># New `pid` objects reconstructed from a custom subset of record pairs</span></span>
+<span><span class="va">pd1f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_wf_probabilistic</a></span><span class="op">(</span></span>
+<span> attribute <span class="op">=</span> <span class="va">criteria_1</span>, cmp_func <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">exact_match</span>, <span class="va">exact_match</span>, <span class="va">cmp_age_diff</span><span class="op">)</span>,</span>
+<span> probabilistic <span class="op">=</span> <span class="cn">TRUE</span>, blocking_attribute <span class="op">=</span> <span class="va">block_attr</span>, m_probability <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span> score_threshold <span class="op">=</span> <span class="fu"><a href="../reference/threshold_criteria.html">threshold_criteria</a></span><span class="op">(</span></span>
+<span>   absolute_score <span class="op">=</span> <span class="va">prob_scores</span><span class="op">$</span><span class="va">mid_score</span>, relative_to_pair <span class="op">=</span> <span class="fl">.8</span>,</span>
+<span>   operator <span class="op">=</span> <span class="st">'or'</span><span class="op">)</span>, check_duplicates <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span> return_weights <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pd1f</span><span class="op">$</span><span class="va">pid_weights</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   sn_x sn_y cmp.forename cmp.middlename cmp.dateofbirth cmp.weight prb.forename</span></span>
+<span><span class="co">#&gt; 1 1737  958            0              1               0          1      0.00000</span></span>
+<span><span class="co">#&gt; 2 3070  958            1              1               0          2     22.07088</span></span>
+<span><span class="co">#&gt; 3 6546  828            0              1               0          1      0.00000</span></span>
+<span><span class="co">#&gt; 4 6638  828            0              1               1          2      0.00000</span></span>
+<span><span class="co">#&gt; 5 9043  828            0              0               0          0      0.00000</span></span>
+<span><span class="co">#&gt;   prb.middlename prb.dateofbirth min.weight max.weight prb.weight record.match</span></span>
+<span><span class="co">#&gt; 1      18.900952          0.0000  -3.358451   18.90095  18.900952            1</span></span>
+<span><span class="co">#&gt; 2      18.900952          0.0000  -6.716905   40.97183  40.971828            1</span></span>
+<span><span class="co">#&gt; 3      20.714733          0.0000  -3.358453   20.71473  20.714733            1</span></span>
+<span><span class="co">#&gt; 4      20.714733         23.3928  -6.716907   44.10754  44.107538            1</span></span>
+<span><span class="co">#&gt; 5      -3.358454          0.0000  -3.358454   22.71473  -3.358454            0</span></span>
+<span></span>
+<span><span class="co"># Only the first record pair</span></span>
+<span><span class="va">pd1g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_s4_ids.html">make_pids_from_weights</a></span><span class="op">(</span></span>
+<span> <span class="va">pd1f</span><span class="op">$</span><span class="va">pid_weights</span><span class="op">[</span><span class="fl">1</span>,<span class="op">]</span>, dataset_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">pd1f</span><span class="op">$</span><span class="va">pid</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># OR use a different threshold</span></span>
+<span><span class="va">new_threshold</span> <span class="op">&lt;-</span></span>
+<span> <span class="fu"><a href="../reference/links_wf.html">prob_score_range</a></span><span class="op">(</span><span class="va">criteria_1</span>, relative_threshold <span class="op">=</span> <span class="fl">.9</span><span class="op">)</span><span class="op">$</span><span class="va">relative_score</span></span>
+<span></span>
+<span><span class="va">pd1h</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/make_s4_ids.html">make_pids_from_weights</a></span><span class="op">(</span></span>
+<span> <span class="va">pd1f</span><span class="op">$</span><span class="va">pid_weights</span><span class="op">[</span><span class="va">pd1f</span><span class="op">$</span><span class="va">pid_weights</span><span class="op">$</span><span class="va">prb.weight</span> <span class="op">&gt;=</span> <span class="va">new_threshold</span>,<span class="op">]</span>,</span>
+<span> dataset_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">pd1f</span><span class="op">$</span><span class="va">pid</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Fewer matches because only one record pair is selected</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">pd1g</span><span class="op">@</span><span class="va">pid_total</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 2 2  TRUE</span></span>
-<span><span class="co">#&gt; 2 2 3  TRUE</span></span>
-<span><span class="co">#&gt; 3 2 4  TRUE</span></span>
-<span><span class="co">#&gt; 4 2 5 FALSE</span></span>
-<span><span class="co">#&gt; 5 2 1  TRUE</span></span>
+<span><span class="co">#&gt; FALSE  TRUE </span></span>
+<span><span class="co">#&gt; 11045     2</span></span>
+<span><span class="co"># More matches because more record pairs are selected</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">pd1h</span><span class="op">@</span><span class="va">pid_total</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 3 3  TRUE</span></span>
-<span><span class="co">#&gt; 2 3 4  TRUE</span></span>
-<span><span class="co">#&gt; 3 3 5  TRUE</span></span>
-<span><span class="co">#&gt; 4 3 1  TRUE</span></span>
-<span><span class="co">#&gt; 5 3 2  TRUE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 4 4  TRUE</span></span>
-<span><span class="co">#&gt; 2 4 5  TRUE</span></span>
-<span><span class="co">#&gt; 3 4 1 FALSE</span></span>
-<span><span class="co">#&gt; 4 4 2  TRUE</span></span>
-<span><span class="co">#&gt; 5 4 3  TRUE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 5 5  TRUE</span></span>
-<span><span class="co">#&gt; 2 5 1 FALSE</span></span>
-<span><span class="co">#&gt; 3 5 2 FALSE</span></span>
-<span><span class="co">#&gt; 4 5 3  TRUE</span></span>
-<span><span class="co">#&gt; 5 5 4  TRUE</span></span></code></pre></div>
-<p>Conversely, the <code>"no"</code> option completes the linkage in 1
-iteration but creates 15 record-pairs in that single iteration.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dfr</span><span class="op">$</span><span class="va">b.p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>,</span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">roll_window_scri</span><span class="op">)</span>,</span>
-<span>  batched <span class="op">=</span> <span class="st">"no"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt;    y x match</span></span>
-<span><span class="co">#&gt; 1  1 1  TRUE</span></span>
-<span><span class="co">#&gt; 2  1 2  TRUE</span></span>
-<span><span class="co">#&gt; 3  1 3  TRUE</span></span>
-<span><span class="co">#&gt; 4  1 4 FALSE</span></span>
-<span><span class="co">#&gt; 5  1 5 FALSE</span></span>
-<span><span class="co">#&gt; 6  2 2  TRUE</span></span>
-<span><span class="co">#&gt; 7  2 3  TRUE</span></span>
-<span><span class="co">#&gt; 8  2 4  TRUE</span></span>
-<span><span class="co">#&gt; 9  2 5 FALSE</span></span>
-<span><span class="co">#&gt; 10 3 3  TRUE</span></span>
-<span><span class="co">#&gt; 11 3 4  TRUE</span></span>
-<span><span class="co">#&gt; 12 3 5  TRUE</span></span>
-<span><span class="co">#&gt; 13 4 4  TRUE</span></span>
-<span><span class="co">#&gt; 14 4 5  TRUE</span></span>
-<span><span class="co">#&gt; 15 5 5  TRUE</span></span></code></pre></div>
-<p>The <code>"semi"</code> option is a balance between the
-<code>"yes"</code> and <code>"no"</code> options. The number of
-record-pairs increases as matches are identified. This generally leads
-to a lower maximum memory usage compared to the <code>"no"</code> option
-and fewer number of iterations compared to the <code>"yes"</code>
-options.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dfr</span><span class="op">$</span><span class="va">b.p3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links.html">links</a></span><span class="op">(</span></span>
-<span>  criteria <span class="op">=</span> <span class="st">"place_holder"</span>,</span>
-<span>  sub_criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cr1 <span class="op">=</span> <span class="va">roll_window_scri</span><span class="op">)</span>,</span>
-<span>  batched <span class="op">=</span> <span class="st">"semi"</span>,</span>
-<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 1 1  TRUE</span></span>
-<span><span class="co">#&gt; 2 1 2  TRUE</span></span>
-<span><span class="co">#&gt; 3 1 3  TRUE</span></span>
-<span><span class="co">#&gt; 4 1 4 FALSE</span></span>
-<span><span class="co">#&gt; 5 1 5 FALSE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 2 2  TRUE</span></span>
-<span><span class="co">#&gt; 2 2 3  TRUE</span></span>
-<span><span class="co">#&gt; 3 2 4  TRUE</span></span>
-<span><span class="co">#&gt; 4 2 5 FALSE</span></span>
-<span><span class="co">#&gt; 5 2 1  TRUE</span></span>
-<span><span class="co">#&gt; 6 3 3  TRUE</span></span>
-<span><span class="co">#&gt; 7 3 4  TRUE</span></span>
-<span><span class="co">#&gt; 8 3 5  TRUE</span></span>
-<span><span class="co">#&gt; 9 3 1  TRUE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   y x match</span></span>
-<span><span class="co">#&gt; 1 4 4  TRUE</span></span>
-<span><span class="co">#&gt; 2 4 5  TRUE</span></span>
-<span><span class="co">#&gt; 3 4 1 FALSE</span></span>
-<span><span class="co">#&gt; 4 4 2  TRUE</span></span>
-<span><span class="co">#&gt; 5 4 3  TRUE</span></span>
-<span><span class="co">#&gt; 6 5 5  TRUE</span></span>
-<span><span class="co">#&gt; 7 5 1 FALSE</span></span>
-<span><span class="co">#&gt; 8 5 2 FALSE</span></span>
-<span><span class="co">#&gt; 9 5 3  TRUE</span></span>
-<span><span class="va">dfr</span></span>
-<span><span class="co">#&gt;   x          b.p1          b.p2          b.p3</span></span>
-<span><span class="co">#&gt; 1 1 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2 2 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 3 3 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 4 4 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 5 5 P.1 (CRI 001) P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
-<p>There are variations of <code><a href="../reference/links.html">links()</a></code> such as
-<code><a href="../reference/links_wf.html">links_wf_probabilistic()</a></code>,
-<code><a href="../reference/links_wf.html">links_af_probabilistic()</a></code> and
-<code><a href="../reference/episodes.html">links_wf_episodes()</a></code> for specific use cases such as
-probabilistic record linkage and grouping temporal events.</p>
-<p>The implementation of probabilistic record linkage is based on
-Fellegi and Sunter (1969) model for deciding if two records belong to
-the same entity. In summary, <code>m_probabilities</code> and
-<code>u_probabilities</code>, which are the probabilities of a true and
-false match respectively are used to calculate a final match score for
-each record-pair. Records below or above a certain
-<code>score_threshold</code> are considered matches or non-matches
-respectively. See <code><a href="../reference/links_wf.html">help(links_wf_probabilistic)</a></code> for a more
-detailed explanation of the method. Below we see the same analysis as
-above but as a probabilistic record linkage.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">p9</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/links_wf.html">links_wf_probabilistic</a></span><span class="op">(</span></span>
-<span>  attribute <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">missing_staff_id</span><span class="op">$</span><span class="va">hair_colour</span>, </span>
-<span>                   <span class="va">missing_staff_id</span><span class="op">$</span><span class="va">branch_office</span><span class="op">)</span>, </span>
-<span>  cmp_func <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">last_word_cmp</span>, <span class="va">last_word_cmp</span><span class="op">)</span>, </span>
-<span>  probabilistic <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">missing_staff_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hair_colour"</span>, <span class="st">"branch_office"</span>, <span class="st">"p7"</span>, <span class="st">"p9"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   hair_colour     branch_office            p7            p9</span></span>
-<span><span class="co">#&gt; 1       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 2        Teal            France P.2 (CRI 001) P.2 (No hits)</span></span>
-<span><span class="co">#&gt; 3        &lt;NA&gt;              &lt;NA&gt; P.3 (No hits) P.3 (No hits)</span></span>
-<span><span class="co">#&gt; 4       Green              &lt;NA&gt; P.4 (No hits) P.4 (No hits)</span></span>
-<span><span class="co">#&gt; 5       Green            France P.2 (CRI 001) P.5 (No hits)</span></span>
-<span><span class="co">#&gt; 6  Dark brown             Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span>
-<span><span class="co">#&gt; 7       Brown Republic of Ghana P.1 (CRI 001) P.1 (CRI 001)</span></span></code></pre></div>
+<span><span class="co">#&gt; FALSE  TRUE </span></span>
+<span><span class="co">#&gt; 10992    55</span></span></code></pre></div>
+<p><code><a href="../reference/links_wf.html">links_af_probabilistic()</a></code> is included as an alternative
+to <code><a href="../reference/links_wf.html">links_wf_probabilistic()</a></code>, which is based on an optimized
+record-pair generator (<code><a href="../reference/make_pairs.html">make_pairs()</a></code>). It reduces run time
+but still comes with a relatively higher memory usage compared to
+<code><a href="../reference/links_wf.html">links_wf_probabilistic()</a></code>. See
+<code><a href="../reference/links_wf.html">help(links_wf_probabilistic)</a></code> for further details.</p>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -501,16 +548,16 @@ above but as a probabilistic record linkage.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.7.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.1.</p>
 </div>
 
       </footer>
 </div>
 
-  
 
 
-  
+
+
 
   </body>
 </html>
