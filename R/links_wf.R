@@ -1,4 +1,4 @@
-#' @name link_wf
+#' @name links_wf
 #' @title Record linkage
 #'
 #' @description Deterministic and probabilistic record linkage.
@@ -71,7 +71,7 @@
 #'   attr_threshold = threshold_criteria(absolute_score = 2))
 #'
 #' # The same threshold expressed relative to the rage of
-#' attainable scores for the dataset
+#' # attainable scores for the dataset
 #' pd1b <- links_af_probabilistic(
 #'   attribute = criteria_1, cmp_func = exact_match,
 #'   probabilistic = FALSE, blocking_attribute = block_attr,
@@ -123,8 +123,8 @@
 #'   pd1f$pid_weights[1,], dataset_n = length(pd1f$pid))
 #'
 #' # OR use a different threshold
-#' new_threshold <-
-#'   prob_score_range(criteria_1, relative_threshold = .9)$relative_score
+#' new_threshold <- prob_score_range(
+#'   criteria_1, relative_threshold = .9)$relative_score
 #' pd1h <- make_pids_from_weights(
 #'   pd1f$pid_weights[pd1f$pid_weights$prb.weight >= new_threshold,],
 #'   dataset_n = length(pd1f$pid))
@@ -134,7 +134,6 @@
 #' # More matches because more record pairs are selected
 #' table(pd1h@pid_total > 1)
 #'
-#' @rdname links_wf
 #' @export
 links_af_probabilistic <- function(
     attribute, blocking_attribute = NULL, cmp_func = exact_match,

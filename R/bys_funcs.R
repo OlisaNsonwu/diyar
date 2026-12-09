@@ -74,7 +74,7 @@ bys_count <- function(by, unique.var = NULL){
 #' @export
 bys_rank <- function(..., by = NULL, from_last = FALSE){
   dfr <- .bys(..., val = 1, by = by, from_last = from_last)
-  dfr[, rank := seq_len(data.table::.N), by = by]
+  dfr[, rank := seq_len(.N), by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)
   }
@@ -112,7 +112,7 @@ bys_val <- function(..., val, by = NULL, from_last = FALSE, na.last = TRUE){
 #' @export
 bys_nval <- function(..., val, by = NULL, from_last = FALSE, n = 1, nmax = FALSE, na.last = TRUE){
   dfr <- .bys(..., val = val, by = by, from_last = from_last, na.last = na.last)
-  dfr[, val := val[ifelse(nmax & data.table::.N < n, data.table::.N, n)], by = by]
+  dfr[, val := val[ifelse(nmax & .N < n, .N, n)], by = by]
   if('sn' %in% names(dfr)){
     data.table::setorder(dfr, sn)
   }
